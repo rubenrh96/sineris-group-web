@@ -1,0 +1,91 @@
+---
+// Draft legal copy — update this table if analytics, ads, or other
+// non-essential cookies are added, and wire up a real consent banner
+// before launch (this page alone does not constitute one).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { getLocale, route } from '../i18n';
+
+const locale = getLocale(Astro.currentLocale);
+const spanishHref = route('cookies', 'es');
+
+const t = {
+  es: { title: 'Política de cookies', description: 'Política de cookies de Sineris Group SLU.' },
+  en: { title: 'Cookie policy', description: 'Cookie policy of Sineris Group SLU.' },
+}[locale];
+---
+
+<BaseLayout title={t.title} description={t.description}>
+  <header class="section section--tight">
+    <div class="wrap">
+      <SectionHeading level="h1">{t.title}</SectionHeading>
+    </div>
+  </header>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="prose">
+        {
+          locale === 'en' ? (
+            <>
+
+        <p class="legal-note">
+          This English translation is provided for information only. In the event of any
+          discrepancy, the <a href={spanishHref} class="link" hreflang="es" lang="es">Spanish
+          version</a> prevails.
+        </p>
+        <h2>1. What are cookies?</h2>
+        <p>
+          Cookies are small files that a website installs in the user's browser to store and
+          retrieve information about their browsing.
+        </p>
+
+        <h2>2. Cookies used on this website</h2>
+        <p>
+          In its current configuration, this website does not install analytics or advertising
+          cookies. It may only use strictly necessary technical cookies for its operation, which
+          do not require prior consent.
+        </p>
+
+        <h2>3. How to disable cookies</h2>
+        <p>
+          You can allow, block or delete the cookies installed on your device through your
+          browser settings. See your browser's help for more information.
+        </p>
+            </>
+          ) : (
+            <>
+        <h2>1. ¿Qué son las cookies?</h2>
+        <p>
+          Las cookies son pequeños archivos que un sitio web instala en el navegador del usuario
+          para almacenar y recuperar información sobre su navegación.
+        </p>
+
+        <h2>2. Cookies utilizadas en este sitio</h2>
+        <p>
+          Este sitio web, en su configuración actual, no instala cookies de analítica ni de
+          publicidad. Únicamente podría utilizar cookies técnicas estrictamente necesarias para su
+          funcionamiento, que no requieren consentimiento previo.
+        </p>
+
+        <h2>3. Cómo desactivar las cookies</h2>
+        <p>
+          Puede permitir, bloquear o eliminar las cookies instaladas en su equipo mediante la
+          configuración de su navegador. Consulte la ayuda de su navegador para más información.
+        </p>
+            </>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-note {
+    font-size: 0.9rem;
+    color: var(--muted);
+    border-left: 2px solid var(--border-strong);
+    padding-left: 1rem;
+  }
+</style>

@@ -1,0 +1,14 @@
+---
+import ProductPage from '../../../views/ProductPage.astro';
+import { PRODUCTS } from '../../../data/products';
+import { PRODUCT_SLUGS_EN } from '../../../i18n';
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({
+    params: { slug: PRODUCT_SLUGS_EN[product.slug] },
+    props: { slug: product.slug },
+  }));
+}
+---
+
+<ProductPage slug={Astro.props.slug} />

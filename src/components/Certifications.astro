@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Eyebrow from './Eyebrow.astro';
 import Button from './Button.astro';
 import fabricaImg from '../assets/facility/fabrica.png';
+import { getLocale, route } from '../i18n';
 
 interface Props {
   level?: 'h1' | 'h2';
@@ -10,22 +11,38 @@ interface Props {
   ctaHref?: string;
 }
 
-const { level = 'h2', ctaLabel = 'Calidad y trazabilidad', ctaHref = '/calidad' } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const t = {
+  es: {
+    eyebrow: 'Producción',
+    title: 'Un socio estratégico para fabricantes de alimentos y bebidas.',
+    body: 'Producimos bajo estrictos estándares de calidad y seguridad alimentaria. Cada lote se acompaña de la documentación técnica completa, revisada por nuestro laboratorio antes de salir de fábrica.',
+    documents: ['Ficha técnica', 'Hoja de seguridad', 'Certificado de análisis'],
+    cta: 'Calidad y trazabilidad',
+    alt: 'Interior de planta de producción con tanques de acero inoxidable.',
+  },
+  en: {
+    eyebrow: 'Production',
+    title: 'A strategic partner for food and beverage manufacturers.',
+    body: 'We produce to strict quality and food safety standards. Every batch comes with full technical documentation, checked by our laboratory before it leaves the plant.',
+    documents: ['Technical data sheet', 'Safety data sheet', 'Certificate of analysis'],
+    cta: 'Quality and traceability',
+    alt: 'Inside a production plant with stainless steel tanks.',
+  },
+}[locale];
+
+const { level = 'h2', ctaLabel = t.cta, ctaHref = route('quality', locale) } = Astro.props;
 const Heading = level;
 
-const documents = ['Ficha técnica', 'Hoja de seguridad', 'Certificado de análisis'];
+const documents = t.documents;
 ---
 
 <section class="section--ink certifications">
   <div class="certifications__grid">
     <div class="certifications__copy" data-reveal>
-      <Eyebrow>Producción</Eyebrow>
-      <Heading>Un socio estratégico para fabricantes de alimentos y bebidas.</Heading>
-      <p>
-        Producimos bajo estrictos estándares de calidad y seguridad alimentaria. Cada lote se
-        acompaña de la documentación técnica completa, revisada por nuestro laboratorio antes de
-        salir de fábrica.
-      </p>
+      <Eyebrow>{t.eyebrow}</Eyebrow>
+      <Heading>{t.title}</Heading>
+      <p>{t.body}</p>
 
       <ul class="certifications__docs">
         {
@@ -45,7 +62,7 @@ const documents = ['Ficha técnica', 'Hoja de seguridad', 'Certificado de análi
 
     <Image
       src={fabricaImg}
-      alt="Interior de planta de producción con tanques de acero inoxidable."
+      alt={t.alt}
       width={1000}
       height={900}
       widths={[640, 1000]}

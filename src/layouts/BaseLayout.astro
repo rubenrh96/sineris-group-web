@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import { COMPANY } from '../data/nav';
+import { company } from '../data/nav';
+import { getLocale, translatePath, LANG_TAG, OG_LOCALE, type Locale } from '../i18n';
 import { getImage } from 'astro:assets';
 import logoImg from '../assets/brand/sineris-logo-dark-square.png';
 
@@ -18,7 +19,19 @@ const { title, description, image = '/og-image.jpg' } = Astro.props;
 // domain is configured (see .env.example). No tracking ships until then.
 const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
 
+const locale = getLocale(Astro.currentLocale);
+const COMPANY = company(locale);
+
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+// The same page in each language, for hreflang. Pages without a twin (404)
+// list none.
+const alternates = (['es', 'en'] as Locale[])
+  .map((lang) => ({ lang, path: translatePath(Astro.url.pathname, lang) }))
+  .filter((alt): alt is { lang: Locale; path: string } => Boolean(alt.path))
+  .map((alt) => ({ ...alt, href: new URL(alt.path, Astro.site).toString() }));
+const hasTwin = alternates.length === 2;
+const spanishHref = alternates.find((alt) => alt.lang === 'es')?.href;
 const ogImageURL = new URL(image, Astro.site);
 const siteTitle = `${title} · ${COMPANY.name}`;
 
@@ -51,14 +64,14 @@ const organizationSchema = {
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Corella',
-        addressRegion: 'Navarra',
+        addressRegion: locale === 'en' ? 'Navarre' : 'Navarra',
         addressCountry: 'ES',
       },
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'sales',
         email: COMPANY.email,
-        availableLanguage: ['es'],
+        availableLanguage: ['es', 'en'],
         hoursAvailable: {
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
@@ -66,24 +79,37 @@ const organizationSchema = {
           closes: '18:00',
         },
       },
-      knowsAbout: [
-        'Azúcar líquido',
-        'Azúcar invertido',
-        'Jarabes de glucosa y glucosa-fructosa',
-        'Maltodextrinas',
-        'Edulcorantes',
-        'Aceites vegetales',
-        'Almidones',
-        'Ácido cítrico',
-        'Fertilizantes líquidos',
-      ],
+      knowsAbout:
+        locale === 'en'
+          ? [
+              'Liquid sugar',
+              'Invert sugar',
+              'Glucose and glucose-fructose syrups',
+              'Maltodextrins',
+              'Sweeteners',
+              'Vegetable oils',
+              'Starches',
+              'Citric acid',
+              'Liquid fertilisers',
+            ]
+          : [
+              'Azúcar líquido',
+              'Azúcar invertido',
+              'Jarabes de glucosa y glucosa-fructosa',
+              'Maltodextrinas',
+              'Edulcorantes',
+              'Aceites vegetales',
+              'Almidones',
+              'Ácido cítrico',
+              'Fertilizantes líquidos',
+            ],
     },
     {
       '@type': 'WebSite',
       '@id': `${siteURL}#website`,
       url: siteURL,
       name: COMPANY.name,
-      inLanguage: 'es-ES',
+      inLanguage: [LANG_TAG.es, LANG_TAG.en],
       publisher: { '@id': `${siteURL}#organization` },
     },
   ],
@@ -91,7 +117,7 @@ const organizationSchema = {
 ---
 
 <!doctype html>
-<html lang={Astro.currentLocale ?? 'es'}>
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -101,10 +127,11 @@ const organizationSchema = {
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href={canonicalURL} />
-    <!-- Only Spanish exists today. When the English pages are added, list each
-         page's /en twin here with hreflang="en". -->
-    <link rel="alternate" hreflang="es" href={canonicalURL} />
-    <link rel="alternate" hreflang="x-default" href={canonicalURL} />
+    {
+      hasTwin &&
+        alternates.map((alt) => <link rel="alternate" hreflang={alt.lang} href={alt.href} />)
+    }
+    {hasTwin && <link rel="alternate" hreflang="x-default" href={spanishHref} />}
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
 
@@ -119,7 +146,8 @@ const organizationSchema = {
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={OG_LOCALE[locale]} />
+    {hasTwin && <meta property="og:locale:alternate" content={OG_LOCALE[locale === 'en' ? 'es' : 'en']} />}
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -139,7 +167,7 @@ const organizationSchema = {
     }
   </head>
   <body>
-    <a href="#main" class="skip-link">Saltar al contenido</a>
+    <a href="#main" class="skip-link">{locale === 'en' ? 'Skip to content' : 'Saltar al contenido'}</a>
     <Navbar />
     <main id="main">
       <slot />

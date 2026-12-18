@@ -1,32 +1,40 @@
 ---
 import { Image } from 'astro:assets';
-import { COMPANY } from '../data/nav';
+import { company } from '../data/nav';
+import { getLocale } from '../i18n';
+
+const locale = getLocale(Astro.currentLocale);
+const COMPANY = company(locale);
+const t = {
+  es: { hq: 'Sede y fábrica', email: 'Email', hours: 'Horario', alt: 'Interior de planta de producción.' },
+  en: { hq: 'Head office and plant', email: 'Email', hours: 'Opening hours', alt: 'Inside the production plant.' },
+}[locale];
 import fabricaImg from '../assets/facility/fabrica.png';
 ---
 
 <div class="contact-info" data-reveal>
   <dl class="contact-info__list">
     <div>
-      <dt>Sede y fábrica</dt>
+      <dt>{t.hq}</dt>
       <dd>
         {COMPANY.name}<br />
         {COMPANY.addressLine}
       </dd>
     </div>
     <div>
-      <dt>Email</dt>
+      <dt>{t.email}</dt>
       <dd><a href={`mailto:${COMPANY.email}`} class="link">{COMPANY.email}</a></dd>
     </div>
   </dl>
 
   <div class="contact-info__hours">
-    <span class="contact-info__hours-label">Horario</span>
+    <span class="contact-info__hours-label">{t.hours}</span>
     <p>{COMPANY.hours}</p>
   </div>
 
   <Image
     src={fabricaImg}
-    alt="Interior de planta de producción."
+    alt={t.alt}
     width={640}
     height={480}
     class="contact-info__image"

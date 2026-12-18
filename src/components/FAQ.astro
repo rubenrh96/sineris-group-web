@@ -1,8 +1,16 @@
 ---
 // Native <details>/<summary> accordion — accessible and works with zero JS.
 import SectionHeading from './SectionHeading.astro';
+import { getLocale } from '../i18n';
 
-const faqs = [
+const locale = getLocale(Astro.currentLocale);
+
+const COPY = {
+  es: {
+    eyebrow: 'Preguntas frecuentes',
+    title: 'Antes de escribirnos.',
+    lede: 'Lo que más nos preguntan los fabricantes antes de solicitar una muestra técnica.',
+    faqs: [
   {
     q: '¿Cuánto tardan en enviar una muestra técnica?',
     a: 'Respondemos con ficha técnica, muestra de laboratorio y oferta en menos de 48 horas laborables desde que recibimos su solicitud.',
@@ -31,7 +39,46 @@ const faqs = [
     q: '¿Puedo pedir una ficha técnica sin comprometerme a nada?',
     a: 'Sí. Puede solicitar ficha técnica y muestra sin compromiso desde el formulario de contacto, indicando el producto que le interesa.',
   },
-] as const;
+],
+  },
+  en: {
+    eyebrow: 'Frequently asked questions',
+    title: 'Before you get in touch.',
+    lede: 'What manufacturers ask us most before requesting a technical sample.',
+    faqs: [
+      {
+        q: 'How long does it take to send a technical sample?',
+        a: 'We reply with a technical data sheet, a laboratory sample and a quote within 48 working hours of receiving your request.',
+      },
+      {
+        q: 'What is the minimum order?',
+        a: 'It depends on the product and the packaging format. Tell us your application and estimated volume through the contact form and we will confirm the specific terms.',
+      },
+      {
+        q: 'In what formats is the product supplied?',
+        a: 'We work with different bulk transport formats for syrups and liquid sugars, as well as bagged solid formats. Exact availability depends on each product family — ask us about your case.',
+      },
+      {
+        q: 'What documentation comes with each shipment?',
+        a: 'Every batch includes a technical data sheet, a safety data sheet and a certificate of analysis, checked by our laboratory before it leaves the plant.',
+      },
+      {
+        q: 'Do you hold food quality certifications?',
+        a: 'We produce under our own analytical control and independent external verification. If your process requires a specific certification, ask us whether it is available for the product you need.',
+      },
+      {
+        q: 'Which regions do you serve?',
+        a: 'Our plant is in Corella, Navarre (Spain). Tell us your location in the contact form and we will confirm lead times and shipping terms.',
+      },
+      {
+        q: 'Can I request a technical data sheet with no commitment?',
+        a: 'Yes. You can request a technical data sheet and a sample with no commitment through the contact form, stating the product you are interested in.',
+      },
+    ],
+  },
+}[locale];
+
+const faqs = COPY.faqs;
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -49,11 +96,9 @@ const faqSchema = {
 
 <section class="section section--surface faq">
   <div class="wrap faq__grid">
-    <SectionHeading eyebrow="Preguntas frecuentes" class="faq__heading">
-      Antes de escribirnos.
-      <p slot="lede">
-        Lo que más nos preguntan los fabricantes antes de solicitar una muestra técnica.
-      </p>
+    <SectionHeading eyebrow={COPY.eyebrow} class="faq__heading">
+      {COPY.title}
+      <p slot="lede">{COPY.lede}</p>
     </SectionHeading>
 
     <div class="faq__list" data-reveal>

@@ -2,12 +2,18 @@
 import { Image } from 'astro:assets';
 import ImagePlaceholder from './ImagePlaceholder.astro';
 import { productPath, type Product } from '../data/products';
+import { getLocale, route } from '../i18n';
 
 interface Props {
   product: Product;
 }
 
 const { product } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const t = {
+  es: { view: 'Ver', photo: 'Fotografía de producto', datasheet: 'Solicitar ficha técnica' },
+  en: { view: 'View', photo: 'Product photograph', datasheet: 'Request a data sheet' },
+}[locale];
 
 const [ratioW, ratioH] = (product.imageRatio ?? '3 / 2').split('/').map((n) => Number(n.trim()));
 const imageHeight = Math.round((640 * ratioH) / ratioW);
@@ -16,7 +22,7 @@ const imageHeight = Math.round((640 * ratioH) / ratioW);
 <article class="product-card" data-reveal>
   {
     product.image ? (
-      <a href={productPath(product.slug)} class="product-card__media" aria-label={`Ver ${product.title}`}>
+      <a href={productPath(product.slug, locale)} class="product-card__media" aria-label={`${t.view} ${product.title}`}>
         <Image
           src={product.image}
           alt={`${product.title}: ${product.description}`}
@@ -34,7 +40,7 @@ const imageHeight = Math.round((640 * ratioH) / ratioW);
       </a>
     ) : (
       <ImagePlaceholder
-        caption={`Fotografía de producto: ${product.title.toLowerCase()}.`}
+        caption={`${t.photo}: ${product.title.toLowerCase()}.`}
         ratio="4 / 3"
         tone="warm"
         class="product-card__image"
@@ -48,8 +54,8 @@ const imageHeight = Math.round((640 * ratioH) / ratioW);
     </div>
     <h3 class:list={{ 'visually-hidden': Boolean(product.image && product.titleInImage) }}>{product.title}</h3>
     <p>{product.description}</p>
-    <a href={`/contacto?producto=${product.slug}`} class="product-card__link">
-      Solicitar ficha técnica
+    <a href={`${route('contact', locale)}?producto=${product.slug}`} class="product-card__link">
+      {t.datasheet}
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
       </svg>

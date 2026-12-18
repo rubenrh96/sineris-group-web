@@ -1,7 +1,8 @@
 ---
 import SectionHeading from './SectionHeading.astro';
 import ProductCard from './ProductCard.astro';
-import { PRODUCTS, PRODUCT_CATEGORIES, type CategoryId } from '../data/products';
+import { getCategories, getProducts, type CategoryId } from '../data/products';
+import { getLocale, route } from '../i18n';
 
 interface Props {
   category?: CategoryId;
@@ -15,20 +16,38 @@ interface Props {
 
 const { category, limit, surface = false, level = 'h2', featuredSlugs, excludeSlug } = Astro.props;
 
+const locale = getLocale(Astro.currentLocale);
+const PRODUCTS = getProducts(locale);
+const PRODUCT_CATEGORIES = getCategories(locale);
+
+const t = {
+  es: {
+    eyebrow: 'Catálogo',
+    previewTitle: 'Azúcares, aceites y más.',
+    fullTitle: 'Ingredientes para su producción.',
+    lede: 'Azúcares y jarabes, aceites vegetales, fertilizantes líquidos y otros ingredientes, fabricados bajo el mismo control analítico y la misma documentación técnica.',
+    all: 'Ver catálogo completo →',
+  },
+  en: {
+    eyebrow: 'Catalogue',
+    previewTitle: 'Sugars, oils and more.',
+    fullTitle: 'Ingredients for your production.',
+    lede: 'Sugars and syrups, vegetable oils, liquid fertilisers and other ingredients, made under the same analytical control and with the same technical documentation.',
+    all: 'View full catalogue →',
+  },
+}[locale];
+
 let items: typeof PRODUCTS;
 let isPreview: boolean;
 let meta: { eyebrow: string; title: string; lede: string };
+const anchor = category ? PRODUCT_CATEGORIES.find((c) => c.id === category)?.anchor : undefined;
 
 if (featuredSlugs) {
   items = featuredSlugs
     .map((slug) => PRODUCTS.find((product) => product.slug === slug))
     .filter((product): product is (typeof PRODUCTS)[number] => Boolean(product));
   isPreview = true;
-  meta = {
-    eyebrow: 'Catálogo',
-    title: 'Azúcares, aceites y más.',
-    lede: 'Azúcares y jarabes, aceites vegetales, fertilizantes líquidos y otros ingredientes, fabricados bajo el mismo control analítico y la misma documentación técnica.',
-  };
+  meta = { eyebrow: t.eyebrow, title: t.previewTitle, lede: t.lede };
 } else {
   const scoped = (
     category ? PRODUCTS.filter((product) => product.category === category) : PRODUCTS
@@ -37,17 +56,13 @@ if (featuredSlugs) {
   isPreview = Boolean(limit && limit < scoped.length);
   meta = category
     ? PRODUCT_CATEGORIES.find((c) => c.id === category)!
-    : {
-        eyebrow: 'Catálogo',
-        title: 'Ingredientes para su producción.',
-        lede: 'Azúcares y jarabes, aceites vegetales, fertilizantes líquidos y otros ingredientes, fabricados bajo el mismo control analítico y la misma documentación técnica.',
-      };
+    : { eyebrow: t.eyebrow, title: t.fullTitle, lede: t.lede };
 }
 ---
 
 <section
-  id={category}
-  data-category={category}
+  id={anchor}
+  data-category={anchor}
   class:list={['section', 'products', surface && 'section--surface']}
 >
   <div class="wrap">
@@ -59,8 +74,8 @@ if (featuredSlugs) {
 
       {
         isPreview && (
-          <a href="/productos" class="products__all link">
-            Ver catálogo completo →
+          <a href={route('products', locale)} class="products__all link">
+            {t.all}
           </a>
         )
       }

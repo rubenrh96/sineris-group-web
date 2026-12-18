@@ -2,37 +2,75 @@
 // NOTE: no backend is wired up yet. This posts to /api/contact, which
 // doesn't exist — connect a real endpoint (serverless function, Formspree,
 // Netlify Forms, etc.) before launch.
-import { PRODUCTS, PRODUCT_CATEGORIES } from '../data/products';
+import { getCategories, getProducts } from '../data/products';
 import { COMPANY } from '../data/nav';
+import { getLocale, route } from '../i18n';
+
+const locale = getLocale(Astro.currentLocale);
+const PRODUCTS = getProducts(locale);
+const PRODUCT_CATEGORIES = getCategories(locale);
+
+const t = {
+  es: {
+    name: 'Nombre y apellidos',
+    company: 'Empresa',
+    email: 'Email profesional',
+    phone: 'Teléfono',
+    product: 'Producto de interés',
+    general: 'Consulta general',
+    message: 'Mensaje',
+    placeholder: 'Volumen estimado, aplicación, especificaciones…',
+    privacyBefore: 'He leído y acepto la',
+    privacyLink: 'política de privacidad',
+    submit: 'Enviar solicitud',
+    success: 'Solicitud enviada. Le responderemos en menos de 48 horas laborables.',
+    error: 'No se ha podido enviar el formulario. Escríbanos directamente a',
+  },
+  en: {
+    name: 'Full name',
+    company: 'Company',
+    email: 'Business email',
+    phone: 'Phone',
+    product: 'Product of interest',
+    general: 'General enquiry',
+    message: 'Message',
+    placeholder: 'Estimated volume, application, specifications…',
+    privacyBefore: 'I have read and accept the',
+    privacyLink: 'privacy policy',
+    submit: 'Send request',
+    success: 'Request sent. We will reply within 48 working hours.',
+    error: 'The form could not be sent. Please email us directly at',
+  },
+}[locale];
 ---
 
 <form class="contact-form" action="/api/contact" method="POST" id="contact-form">
   <div class="contact-form__row">
     <div class="field">
-      <label for="name">Nombre y apellidos</label>
+      <label for="name">{t.name}</label>
       <input type="text" id="name" name="name" autocomplete="name" required />
     </div>
     <div class="field">
-      <label for="company">Empresa</label>
+      <label for="company">{t.company}</label>
       <input type="text" id="company" name="company" autocomplete="organization" />
     </div>
   </div>
 
   <div class="contact-form__row">
     <div class="field">
-      <label for="email">Email profesional</label>
+      <label for="email">{t.email}</label>
       <input type="email" id="email" name="email" autocomplete="email" required />
     </div>
     <div class="field">
-      <label for="phone">Teléfono</label>
+      <label for="phone">{t.phone}</label>
       <input type="tel" id="phone" name="phone" autocomplete="tel" />
     </div>
   </div>
 
   <div class="field">
-    <label for="product">Producto de interés</label>
+    <label for="product">{t.product}</label>
     <select id="product" name="product">
-      <option value="">Consulta general</option>
+      <option value="">{t.general}</option>
       {
         PRODUCT_CATEGORIES.map((cat) => (
           <optgroup label={cat.eyebrow}>
@@ -46,17 +84,17 @@ import { COMPANY } from '../data/nav';
   </div>
 
   <div class="field">
-    <label for="message">Mensaje</label>
-    <textarea id="message" name="message" rows="5" placeholder="Volumen estimado, aplicación, especificaciones…" required></textarea>
+    <label for="message">{t.message}</label>
+    <textarea id="message" name="message" rows="5" placeholder={t.placeholder} required></textarea>
   </div>
 
   <label class="checkbox">
     <input type="checkbox" name="privacy" required />
-    <span>He leído y acepto la <a href="/privacidad" class="link">política de privacidad</a>.</span>
+    <span>{t.privacyBefore} <a href={route('privacy', locale)} class="link">{t.privacyLink}</a>.</span>
   </label>
 
   <button type="submit" class="btn contact-form__submit">
-    Enviar solicitud
+    {t.submit}
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
@@ -157,7 +195,7 @@ import { COMPANY } from '../data/nav';
   }
 </style>
 
-<script is:inline define:vars={{ supportEmail: COMPANY.email }}>
+<script is:inline define:vars={{ supportEmail: COMPANY.email, successText: t.success, errorText: t.error }}>
   const form = document.getElementById('contact-form');
   const productSelect = form ? form.querySelector('#product') : null;
   const status = form ? form.querySelector('.contact-form__status') : null;
@@ -183,7 +221,7 @@ import { COMPANY } from '../data/nav';
         status.hidden = false;
         if (response.ok) {
           status.dataset.state = 'success';
-          status.textContent = 'Solicitud enviada. Le responderemos en menos de 48 horas laborables.';
+          status.textContent = successText;
           form.reset();
         } else {
           throw new Error('request-failed');
@@ -191,7 +229,7 @@ import { COMPANY } from '../data/nav';
       } catch {
         status.hidden = false;
         status.dataset.state = 'error';
-        status.textContent = `No se ha podido enviar el formulario. Escríbanos directamente a ${supportEmail}.`;
+        status.textContent = `${errorText} ${supportEmail}.`;
       }
     });
   }

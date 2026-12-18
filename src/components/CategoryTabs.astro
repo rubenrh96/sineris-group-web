@@ -1,13 +1,21 @@
 ---
-import { PRODUCT_CATEGORIES } from '../data/products';
+import { getCategories } from '../data/products';
+import { getLocale } from '../i18n';
+
+const locale = getLocale(Astro.currentLocale);
+const PRODUCT_CATEGORIES = getCategories(locale);
+const t = {
+  es: { label: 'Filtrar productos por categoría', all: 'Todos' },
+  en: { label: 'Filter products by category', all: 'All' },
+}[locale];
 ---
 
-<nav class="tabs" aria-label="Filtrar productos por categoría">
+<nav class="tabs" aria-label={t.label}>
   <div class="wrap tabs__inner">
-    <a href="#catalogo" class="tab is-active" data-filter="all">Todos</a>
+    <a href="#catalogo" class="tab is-active" data-filter="all">{t.all}</a>
     {
       PRODUCT_CATEGORIES.map((cat) => (
-        <a href={`#${cat.id}`} class="tab" data-filter={cat.id}>
+        <a href={`#${cat.anchor}`} class="tab" data-filter={cat.anchor}>
           {cat.eyebrow}
         </a>
       ))

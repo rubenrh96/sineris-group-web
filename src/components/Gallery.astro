@@ -5,19 +5,34 @@ import fabricaImg from '../assets/facility/fabrica.png';
 import laboratorioImg from '../assets/facility/laboratorio.png';
 import recepcionImg from '../assets/facility/recepcion.png';
 import envasadoImg from '../assets/facility/linea-envasado.png';
+import { getLocale } from '../i18n';
+
+const locale = getLocale(Astro.currentLocale);
+const t = {
+  es: {
+    eyebrow: 'Instalaciones',
+    title: 'Producción y laboratorio.',
+    captions: ['Instalaciones de producción.', 'Laboratorio de control analítico.', 'Recepción y almacenamiento de materia prima.', 'Línea de envasado y logística.'],
+  },
+  en: {
+    eyebrow: 'Facilities',
+    title: 'Production and laboratory.',
+    captions: ['Production facilities.', 'Analytical control laboratory.', 'Raw material intake and storage.', 'Packing and logistics line.'],
+  },
+}[locale];
 
 const photos = [
-  { image: fabricaImg, caption: 'Instalaciones de producción.', ratio: '21 / 9', wide: true, width: 1200, height: 514 },
-  { image: laboratorioImg, caption: 'Laboratorio de control analítico.', ratio: '1 / 1', width: 640, height: 640 },
-  { image: recepcionImg, caption: 'Recepción y almacenamiento de materia prima.', ratio: '1 / 1', width: 640, height: 640 },
-  { image: envasadoImg, caption: 'Línea de envasado y logística.', ratio: '1 / 1', width: 640, height: 640 },
+  { image: fabricaImg, caption: t.captions[0], ratio: '21 / 9', wide: true, width: 1200, height: 514 },
+  { image: laboratorioImg, caption: t.captions[1], ratio: '1 / 1', width: 640, height: 640 },
+  { image: recepcionImg, caption: t.captions[2], ratio: '1 / 1', width: 640, height: 640 },
+  { image: envasadoImg, caption: t.captions[3], ratio: '1 / 1', width: 640, height: 640 },
 ];
 ---
 
 <section class="section gallery">
   <div class="wrap">
-    <SectionHeading eyebrow="Instalaciones">
-      Producción y laboratorio.
+    <SectionHeading eyebrow={t.eyebrow}>
+      {t.title}
     </SectionHeading>
 
     <div class="gallery__grid">

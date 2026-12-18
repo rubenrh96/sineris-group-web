@@ -1,7 +1,35 @@
 ---
 import { Image } from 'astro:assets';
-import { COMPANY, NAV_LINKS } from '../data/nav';
+import { company, navLinks } from '../data/nav';
+import { getLocale, route } from '../i18n';
 import icon from '../assets/brand/sineris-icon-mark.png';
+
+const locale = getLocale(Astro.currentLocale);
+const COMPANY = company(locale);
+const NAV_LINKS = navLinks(locale);
+
+const t = {
+  es: {
+    home: 'Sineris Group — Inicio',
+    tagline: 'Ingredientes especiales y soluciones edulcorantes de alta pureza para fabricantes, distribuidores y la industria alimentaria.',
+    nav: 'Navegación',
+    contact: 'Contacto',
+    rights: 'Todos los derechos reservados.',
+    legal: 'Aviso legal',
+    privacy: 'Política de privacidad',
+    cookies: 'Cookies',
+  },
+  en: {
+    home: 'Sineris Group — Home',
+    tagline: 'Specialty ingredients and high-purity sweetening solutions for manufacturers, distributors and the food industry.',
+    nav: 'Navigation',
+    contact: 'Contact',
+    rights: 'All rights reserved.',
+    legal: 'Legal notice',
+    privacy: 'Privacy policy',
+    cookies: 'Cookies',
+  },
+}[locale];
 
 const year = new Date().getFullYear();
 ---
@@ -9,26 +37,26 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="wrap footer__top">
     <div class="footer__brand">
-      <a href="/" class="footer__logo" aria-label="Sineris Group — Inicio">
+      <a href={route('home', locale)} class="footer__logo" aria-label={t.home}>
         <span class="footer__mark">
           <Image src={icon} alt="" width={64} height={64} />
         </span>
         <span class="footer__name">Sineris Group</span>
       </a>
-      <p>Ingredientes especiales y soluciones edulcorantes de alta pureza para fabricantes, distribuidores y la industria alimentaria.</p>
+      <p>{t.tagline}</p>
     </div>
 
-    <nav class="footer__col" aria-label="Navegación">
-      <p class="footer__col-title">Navegación</p>
+    <nav class="footer__col" aria-label={t.nav}>
+      <p class="footer__col-title">{t.nav}</p>
       <ul>
-        {NAV_LINKS.filter((l) => l.href !== '/').map((link) => (
+        {NAV_LINKS.filter((l) => l.key !== 'home').map((link) => (
           <li><a href={link.href}>{link.label}</a></li>
         ))}
       </ul>
     </nav>
 
     <div class="footer__col">
-      <p class="footer__col-title">Contacto</p>
+      <p class="footer__col-title">{t.contact}</p>
       <ul>
         <li>{COMPANY.name}</li>
         <li>{COMPANY.addressLine}</li>
@@ -38,11 +66,11 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="wrap footer__bottom">
-    <p>&copy; {year} {COMPANY.name}. Todos los derechos reservados.</p>
+    <p>&copy; {year} {COMPANY.name}. {t.rights}</p>
     <ul class="footer__legal">
-      <li><a href="/aviso-legal">Aviso legal</a></li>
-      <li><a href="/privacidad">Política de privacidad</a></li>
-      <li><a href="/cookies">Cookies</a></li>
+      <li><a href={route('legal', locale)}>{t.legal}</a></li>
+      <li><a href={route('privacy', locale)}>{t.privacy}</a></li>
+      <li><a href={route('cookies', locale)}>{t.cookies}</a></li>
     </ul>
   </div>
 </footer>

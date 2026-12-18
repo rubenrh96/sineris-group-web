@@ -1,37 +1,60 @@
 ---
 import { Image } from 'astro:assets';
-import { NAV_LINKS } from '../data/nav';
-import { PRODUCT_CATEGORIES } from '../data/products';
+import { navLinks } from '../data/nav';
+import { getCategories } from '../data/products';
+import { getLocale, route, translatePath, type Locale } from '../i18n';
 import icon from '../assets/brand/sineris-icon-mark.png';
 
-const currentPath = Astro.url.pathname;
-const isActive = (href: string) => (href === '/' ? currentPath === '/' : currentPath.startsWith(href));
+const locale = getLocale(Astro.currentLocale);
+const NAV_LINKS = navLinks(locale);
+const PRODUCT_CATEGORIES = getCategories(locale);
+const productsHref = route('products', locale);
+const homeHref = route('home', locale);
+
+const t = {
+  es: { home: 'Sineris Group — Inicio', main: 'Navegación principal', mobile: 'Navegación móvil', quote: 'Solicitar cotización', open: 'Abrir menú', language: 'Idioma' },
+  en: { home: 'Sineris Group — Home', main: 'Main navigation', mobile: 'Mobile navigation', quote: 'Request a quote', open: 'Open menu', language: 'Language' },
+}[locale];
+
+// Language switcher: the same page in the other language (or its home page
+// when this page has no twin, like the 404).
+const languages = (['es', 'en'] as Locale[]).map((lang) => ({
+  lang,
+  label: lang.toUpperCase(),
+  name: lang === 'es' ? 'Español' : 'English',
+  href: translatePath(Astro.url.pathname, lang) ?? route('home', lang),
+  current: lang === locale,
+}));
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isActive = (href: string) =>
+  href === homeHref ? currentPath === homeHref : currentPath === href || currentPath.startsWith(`${href}/`);
 ---
 
 <header class="navbar">
   <div class="navbar__bar"></div>
   <div class="wrap navbar__inner">
-    <a href="/" class="navbar__brand" aria-label="Sineris Group — Inicio">
+    <a href={homeHref} class="navbar__brand" aria-label={t.home}>
       <span class="navbar__mark">
         <Image src={icon} alt="" width={64} height={64} />
       </span>
       <span class="navbar__name">Sineris Group</span>
     </a>
 
-    <nav class="navbar__nav" aria-label="Navegación principal">
+    <nav class="navbar__nav" aria-label={t.main}>
       <ul>
         {
           NAV_LINKS.map((link) => (
-            <li class:list={[link.href === '/productos' && 'has-menu']}>
+            <li class:list={[link.href === productsHref && 'has-menu']}>
               <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
                 {link.label}
               </a>
-              {link.href === '/productos' && (
+              {link.href === productsHref && (
                 <div class="menu">
                   <ul class="menu__list">
                     {PRODUCT_CATEGORIES.map((cat) => (
                       <li>
-                        <a href={`/productos#${cat.id}`} class="menu__item">
+                        <a href={`${productsHref}#${cat.anchor}`} class="menu__item">
                           <span class="menu__title">{cat.eyebrow}</span>
                           <span class="menu__short">{cat.short}</span>
                         </a>
@@ -46,8 +69,27 @@ const isActive = (href: string) => (href === '/' ? currentPath === '/' : current
       </ul>
     </nav>
 
-    <a href="/contacto" class="btn navbar__cta">
-      Solicitar cotización
+    <ul class="lang" aria-label={t.language}>
+      {
+        languages.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              hreflang={l.lang}
+              lang={l.lang}
+              title={l.name}
+              aria-current={l.current ? 'true' : undefined}
+            >
+              <span aria-hidden="true">{l.label}</span>
+              <span class="visually-hidden">{l.name}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <a href={route('contact', locale)} class="btn navbar__cta">
+      {t.quote}
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <path
           d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5"
@@ -60,14 +102,14 @@ const isActive = (href: string) => (href === '/' ? currentPath === '/' : current
     </a>
 
     <button class="navbar__toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
-      <span class="visually-hidden">Abrir menú</span>
+      <span class="visually-hidden">{t.open}</span>
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
       </svg>
     </button>
   </div>
 
-  <nav id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil">
+  <nav id="mobile-nav" class="mobile-nav" aria-label={t.mobile}>
     <ul>
       {
         NAV_LINKS.map((link) => (
@@ -75,11 +117,11 @@ const isActive = (href: string) => (href === '/' ? currentPath === '/' : current
             <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
               {link.label}
             </a>
-            {link.href === '/productos' && (
+            {link.href === productsHref && (
               <ul class="mobile-nav__sub">
                 {PRODUCT_CATEGORIES.map((cat) => (
                   <li>
-                    <a href={`/productos#${cat.id}`}>{cat.eyebrow}</a>
+                    <a href={`${productsHref}#${cat.anchor}`}>{cat.eyebrow}</a>
                   </li>
                 ))}
               </ul>
@@ -88,7 +130,7 @@ const isActive = (href: string) => (href === '/' ? currentPath === '/' : current
         ))
       }
       <li>
-        <a href="/contacto" class="btn mobile-nav__cta">Solicitar cotización</a>
+        <a href={route('contact', locale)} class="btn mobile-nav__cta">{t.quote}</a>
       </li>
     </ul>
   </nav>
@@ -228,6 +270,52 @@ const isActive = (href: string) => (href === '/' ? currentPath === '/' : current
     font-size: 0.8rem;
     color: var(--muted);
     line-height: 1.4;
+  }
+
+  .lang {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    margin-right: calc(clamp(1.25rem, 3vw, 2.5rem) * -0.4);
+  }
+
+  .lang a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-s);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--muted-soft);
+    transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+  }
+
+  .lang a:hover {
+    color: var(--ink);
+    background: var(--surface);
+  }
+
+  .lang a[aria-current='true'] {
+    color: var(--ink);
+  }
+
+  .lang li + li::before {
+    content: '';
+    display: inline-block;
+    width: 1px;
+    height: 0.9rem;
+    margin-inline: 0.1rem;
+    vertical-align: middle;
+    background: var(--border-strong);
+  }
+
+  .lang li {
+    display: flex;
+    align-items: center;
   }
 
   .navbar__cta {

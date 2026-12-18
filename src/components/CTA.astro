@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Button from './Button.astro';
 import envasadoImg from '../assets/facility/linea-envasado.png';
 import { COMPANY } from '../data/nav';
+import { getLocale, route } from '../i18n';
 
 interface Props {
   eyebrow?: string;
@@ -10,11 +11,21 @@ interface Props {
   description?: string;
 }
 
-const {
-  eyebrow,
-  title = '¿Necesita un jarabe a medida?',
-  description = 'Cuéntenos su aplicación, concentración objetivo y volumen. Le enviamos ficha técnica, muestra y oferta en menos de 48 horas.',
-} = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const t = {
+  es: {
+    title: '¿Necesita un jarabe a medida?',
+    description: 'Cuéntenos su aplicación, concentración objetivo y volumen. Le enviamos ficha técnica, muestra y oferta en menos de 48 horas.',
+    quote: 'Solicitar cotización',
+  },
+  en: {
+    title: 'Need a custom syrup?',
+    description: 'Tell us your application, target concentration and volume. We will send you a data sheet, sample and quote within 48 hours.',
+    quote: 'Request a quote',
+  },
+}[locale];
+
+const { eyebrow, title = t.title, description = t.description } = Astro.props;
 ---
 
 <section class="section cta">
@@ -28,7 +39,7 @@ const {
       </div>
 
       <div class="cta__actions">
-        <Button href="/contacto" variant="onInk">Solicitar cotización</Button>
+        <Button href={route('contact', locale)} variant="onInk">{t.quote}</Button>
         <a href={`mailto:${COMPANY.email}`} class="btn btn-ghost-ink">{COMPANY.email}</a>
       </div>
     </div>

@@ -1,0 +1,128 @@
+---
+// Draft legal copy — have counsel review before launch (identification
+// data, applicable law and dispute jurisdiction in particular).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { company } from '../data/nav';
+import { getLocale, route } from '../i18n';
+
+const locale = getLocale(Astro.currentLocale);
+const COMPANY = company(locale);
+const spanishHref = route('legal', 'es');
+
+const t = {
+  es: { title: 'Aviso legal', description: 'Aviso legal de Sineris Group SLU.' },
+  en: { title: 'Legal notice', description: 'Legal notice of Sineris Group SLU.' },
+}[locale];
+---
+
+<BaseLayout title={t.title} description={t.description}>
+  <header class="section section--tight">
+    <div class="wrap">
+      <SectionHeading level="h1">{t.title}</SectionHeading>
+    </div>
+  </header>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="prose">
+        {
+          locale === 'en' ? (
+            <>
+
+        <p class="legal-note">
+          This English translation is provided for information only. In the event of any
+          discrepancy, the <a href={spanishHref} class="link" hreflang="es" lang="es">Spanish
+          version</a> prevails.
+        </p>
+        <h2>1. Identification details</h2>
+        <p>
+          In compliance with the duty of information set out in current legislation, the
+          following details are provided: this website is owned by {COMPANY.name}, with its
+          registered address in {COMPANY.addressLine}. You can contact us at{' '}
+          <a href={`mailto:${COMPANY.email}`} class="link">{COMPANY.email}</a>.
+        </p>
+
+        <h2>2. Purpose</h2>
+        <p>
+          The purpose of this website is to provide information about the activity, products and
+          services of {COMPANY.name}, and to offer a contact channel for manufacturers and
+          distributors in the food sector.
+        </p>
+
+        <h2>3. Intellectual and industrial property</h2>
+        <p>
+          The contents of this website (texts, images, trademarks and logos) are the property of
+          {COMPANY.name} or of third parties who have authorised their use, and are protected by
+          intellectual and industrial property law. Their total or partial reproduction without
+          express authorisation is prohibited.
+        </p>
+
+        <h2>4. Terms of use</h2>
+        <p>
+          Access to this website is free of charge and does not require registration. Users
+          undertake to make appropriate use of the contents and not to use them for unlawful
+          purposes or purposes harmful to third parties.
+        </p>
+
+        <h2>5. Applicable law</h2>
+        <p>
+          These terms are governed by Spanish law. For any dispute arising from access to or use
+          of this website, the parties submit to the courts and tribunals that have jurisdiction
+          under the law.
+        </p>
+            </>
+          ) : (
+            <>
+        <h2>1. Datos identificativos</h2>
+        <p>
+          En cumplimiento del deber de información recogido en la legislación vigente, se
+          facilitan los siguientes datos: la presente web es propiedad de {COMPANY.name}, con
+          domicilio en {COMPANY.addressLine}. Puede contactar con nosotros a través de{' '}
+          <a href={`mailto:${COMPANY.email}`} class="link">{COMPANY.email}</a>.
+        </p>
+
+        <h2>2. Objeto</h2>
+        <p>
+          Este sitio web tiene como finalidad informar sobre la actividad, productos y servicios
+          de {COMPANY.name}, así como facilitar un canal de contacto con fabricantes y
+          distribuidores del sector alimentario.
+        </p>
+
+        <h2>3. Propiedad intelectual e industrial</h2>
+        <p>
+          Los contenidos de este sitio web (textos, imágenes, marcas y logotipos) son propiedad de
+          {COMPANY.name} o de terceros que han autorizado su uso, y están protegidos por la
+          normativa de propiedad intelectual e industrial. Queda prohibida su reproducción total o
+          parcial sin autorización expresa.
+        </p>
+
+        <h2>4. Condiciones de uso</h2>
+        <p>
+          El acceso a este sitio web es gratuito y no requiere registro previo. El usuario se
+          compromete a hacer un uso adecuado de los contenidos y a no emplearlos para fines
+          ilícitos o lesivos para terceros.
+        </p>
+
+        <h2>5. Legislación aplicable</h2>
+        <p>
+          Las presentes condiciones se rigen por la legislación española. Para cualquier
+          controversia derivada del acceso o uso de este sitio web, las partes se someten a los
+          juzgados y tribunales que correspondan conforme a derecho.
+        </p>
+            </>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-note {
+    font-size: 0.9rem;
+    color: var(--muted);
+    border-left: 2px solid var(--border-strong);
+    padding-left: 1rem;
+  }
+</style>

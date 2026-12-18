@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Certifications from '../components/Certifications.astro';
+import MediaCopy from '../components/MediaCopy.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CTA from '../components/CTA.astro';
+import profesionalLaboratorioImg from '../assets/facility/profesional-laboratorio.png';
+import { getLocale, route } from '../i18n';
+
+const locale = getLocale(Astro.currentLocale);
+
+const t = {
+  es: {
+    title: 'Calidad: laboratorio propio y control por lote',
+    description: 'Laboratorio propio, control externo independiente y documentación técnica completa por lote en Sineris Group SLU.',
+    audit: 'Solicitar auditoría de calidad',
+    lab: {
+      eyebrow: 'Laboratorio',
+      title: 'Control analítico propio, con verificación externa.',
+      description: 'Cada lote se analiza en nuestro laboratorio antes de salir de fábrica. De forma periódica, un laboratorio externo independiente verifica nuestros resultados, reforzando la fiabilidad de cada entrega.',
+      points: [
+        'Analítica interna en cada lote de producción.',
+        'Verificación externa independiente de forma periódica.',
+        'Parámetros fisicoquímicos y microbiológicos según producto.',
+        'Registro y archivo histórico de resultados por lote.',
+      ],
+      cta: 'Ver catálogo de productos',
+      caption: 'Analista de laboratorio realizando un control de muestra.',
+    },
+    docs: {
+      eyebrow: 'Documentación',
+      title: 'Trazabilidad completa, lote a lote.',
+      lede: 'Cada envío incluye la documentación técnica necesaria para su control de calidad interno.',
+      items: [
+        { title: 'Ficha técnica', description: 'Especificaciones fisicoquímicas, condiciones de almacenamiento y vida útil de cada producto.' },
+        { title: 'Hoja de seguridad', description: 'Información de manipulación, transporte y seguridad conforme a la normativa vigente.' },
+        { title: 'Certificado de análisis', description: 'Resultados analíticos del lote concreto suministrado, emitidos por nuestro laboratorio.' },
+      ],
+    },
+    cta: {
+      eyebrow: '¿Necesita más información?',
+      title: 'Solicite nuestra documentación de calidad.',
+      description: 'Le enviamos fichas técnicas, hojas de seguridad y certificados de análisis de referencia para su evaluación.',
+    },
+  },
+  en: {
+    title: 'Quality: in-house laboratory and batch control',
+    description: 'In-house laboratory, independent external control and full technical documentation for every batch at Sineris Group SLU.',
+    audit: 'Request a quality audit',
+    lab: {
+      eyebrow: 'Laboratory',
+      title: 'Our own analytical control, with external verification.',
+      description: 'Every batch is analysed in our laboratory before it leaves the plant. An independent external laboratory periodically verifies our results, reinforcing the reliability of every delivery.',
+      points: [
+        'In-house analysis of every production batch.',
+        'Periodic independent external verification.',
+        'Physico-chemical and microbiological parameters by product.',
+        'Recorded and archived results for every batch.',
+      ],
+      cta: 'View product catalogue',
+      caption: 'Laboratory analyst checking a sample.',
+    },
+    docs: {
+      eyebrow: 'Documentation',
+      title: 'Full traceability, batch by batch.',
+      lede: 'Every shipment includes the technical documentation you need for your internal quality control.',
+      items: [
+        { title: 'Technical data sheet', description: 'Physico-chemical specifications, storage conditions and shelf life of each product.' },
+        { title: 'Safety data sheet', description: 'Handling, transport and safety information in line with current regulations.' },
+        { title: 'Certificate of analysis', description: 'Analytical results for the specific batch supplied, issued by our laboratory.' },
+      ],
+    },
+    cta: {
+      eyebrow: 'Need more information?',
+      title: 'Request our quality documentation.',
+      description: 'We will send you reference technical data sheets, safety data sheets and certificates of analysis for your evaluation.',
+    },
+  },
+}[locale];
+
+const documents = t.docs.items;
+---
+
+<BaseLayout title={t.title} description={t.description}>
+  <Certifications level="h1" ctaLabel={t.audit} ctaHref={route('contact', locale)} />
+
+  <MediaCopy
+    eyebrow={t.lab.eyebrow}
+    title={t.lab.title}
+    description={t.lab.description}
+    points={t.lab.points}
+    ctaLabel={t.lab.cta}
+    ctaHref={route('products', locale)}
+    imageCaption={t.lab.caption}
+    imageTone="neutral"
+    imageSide="right"
+    image={profesionalLaboratorioImg}
+  />
+
+  <section class="section section--surface documents">
+    <div class="wrap">
+      <SectionHeading eyebrow={t.docs.eyebrow} align="center">
+        {t.docs.title}
+        <p slot="lede">{t.docs.lede}</p>
+      </SectionHeading>
+
+      <ul class="documents__grid">
+        {
+          documents.map((doc) => (
+            <li class="documents__item" data-reveal>
+              <svg class="documents__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Zm0 0v5h5M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <h3>{doc.title}</h3>
+              <p>{doc.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CTA eyebrow={t.cta.eyebrow} title={t.cta.title} description={t.cta.description} />
+</BaseLayout>
+
+<style>
+  .documents__grid {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .documents__item {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    padding: 2rem;
+    transition: box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+  }
+
+  .documents__item:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 18px 40px -24px rgb(20 24 28 / 0.3);
+  }
+
+  .documents__icon {
+    box-sizing: content-box;
+    padding: 12px;
+    margin-bottom: 1.25rem;
+    border-radius: 12px;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .documents__item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .documents__item p {
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 760px) {
+    .documents__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

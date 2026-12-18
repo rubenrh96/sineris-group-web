@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import plantaImg from '../assets/products/planta-produccion.png';
+import MediaCopy from '../components/MediaCopy.astro';
+import Timeline from '../components/Timeline.astro';
+import Gallery from '../components/Gallery.astro';
+import BrandMoment from '../components/BrandMoment.astro';
+import CTA from '../components/CTA.astro';
+import campoCultivoImg from '../assets/products/campo-cultivo.png';
+import { getLocale, route } from '../i18n';
+
+const locale = getLocale(Astro.currentLocale);
+
+const t = {
+  es: {
+    title: 'Quiénes somos: fabricante de jarabes en Corella',
+    description: 'Sineris Group SLU: socio técnico de fabricantes de alimentos y bebidas, especializado en jarabes de alta concentración y soluciones edulcorantes.',
+    eyebrow: 'Empresa',
+    heading: 'Un socio técnico, no un simple proveedor de materia prima.',
+    lede: 'Sineris Group SLU desarrolla y produce jarabes de alta concentración y soluciones edulcorantes de alto rendimiento para fabricantes de alimentos y bebidas en mercados internacionales.',
+    origin: {
+      eyebrow: 'Origen',
+      title: 'De la caña, la remolacha y el maíz, a su formulación.',
+      description: 'Trabajamos con azúcares de caña y remolacha, y con glucosas derivadas del maíz. Los transformamos en jarabes concentrados listos para dosificar, con la estabilidad y homogeneidad que la industria exige.',
+      points: [
+        'Filtración avanzada y tratamientos térmicos con supervisión analítica propia.',
+        'Instalaciones con alta eficiencia energética.',
+        'Producto homogeneizado, listo para uso, sin cristalización.',
+        'Dosificación rápida y precisa que reduce mermas y almacenamiento.',
+        'Exportación internacional a fabricantes de alimentos y bebidas.',
+      ],
+      cta: 'Ver calidad y trazabilidad',
+      caption: 'Fotografía aérea de campo de cultivo (caña, remolacha o maíz) al amanecer.',
+    },
+    cta: {
+      eyebrow: 'Trabajemos juntos',
+      title: '¿Quiere conocer nuestra capacidad de producción?',
+      description: 'Programamos una visita técnica a la planta de Corella o una llamada con nuestro equipo de calidad.',
+    },
+  },
+  en: {
+    title: 'About us: syrup manufacturer in Corella, Spain',
+    description: 'Sineris Group SLU: technical partner to food and beverage manufacturers, specialising in high-concentration syrups and sweetening solutions.',
+    eyebrow: 'Company',
+    heading: 'A technical partner, not just a raw material supplier.',
+    lede: 'Sineris Group SLU develops and produces high-concentration syrups and high-performance sweetening solutions for food and beverage manufacturers in international markets.',
+    origin: {
+      eyebrow: 'Origin',
+      title: 'From cane, beet and maize to your formulation.',
+      description: 'We work with cane and beet sugars and with maize-derived glucose. We turn them into concentrated syrups ready to dose, with the stability and consistency the industry demands.',
+      points: [
+        'Advanced filtration and heat treatments under our own analytical supervision.',
+        'Highly energy-efficient facilities.',
+        'Homogenised product, ready to use, with no crystallisation.',
+        'Fast, precise dosing that reduces waste and storage needs.',
+        'International exports to food and beverage manufacturers.',
+      ],
+      cta: 'Quality and traceability',
+      caption: 'Aerial photograph of a crop field (cane, beet or maize) at sunrise.',
+    },
+    cta: {
+      eyebrow: "Let's work together",
+      title: 'Want to know our production capacity?',
+      description: 'We can arrange a technical visit to the Corella plant or a call with our quality team.',
+    },
+  },
+}[locale];
+---
+
+<BaseLayout title={t.title} description={t.description}>
+  <PageHero eyebrow={t.eyebrow} image={plantaImg} position="30% 50%">
+    {t.heading}
+    <p slot="lede">{t.lede}</p>
+  </PageHero>
+
+  <MediaCopy
+    eyebrow={t.origin.eyebrow}
+    title={t.origin.title}
+    description={t.origin.description}
+    points={t.origin.points}
+    ctaLabel={t.origin.cta}
+    ctaHref={route('quality', locale)}
+    imageCaption={t.origin.caption}
+    image={campoCultivoImg}
+  />
+
+  <Timeline />
+  <Gallery />
+  <BrandMoment />
+
+  <CTA eyebrow={t.cta.eyebrow} title={t.cta.title} description={t.cta.description} />
+</BaseLayout>

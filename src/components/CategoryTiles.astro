@@ -1,6 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import { PRODUCTS, PRODUCT_CATEGORIES } from '../data/products';
+import { getCategories, PRODUCTS } from '../data/products';
+import { getLocale } from '../i18n';
+
+const locale = getLocale(Astro.currentLocale);
+const PRODUCT_CATEGORIES = getCategories(locale);
+const unit = (count: number) =>
+  locale === 'en' ? (count === 1 ? 'product' : 'products') : count === 1 ? 'producto' : 'productos';
 
 const tiles = PRODUCT_CATEGORIES.map((cat) => ({
   ...cat,
@@ -13,13 +19,13 @@ const tiles = PRODUCT_CATEGORIES.map((cat) => ({
   {
     tiles.map((tile) => (
       <li data-reveal>
-        <a href={`#${tile.id}`} class="tile" data-filter={tile.id}>
+        <a href={`#${tile.anchor}`} class="tile" data-filter={tile.anchor}>
           {tile.cover && (
             <Image src={tile.cover} alt="" width={560} height={373} class="tile__image" />
           )}
           <span class="tile__body">
             <span class="tile__count">
-              {tile.count} {tile.count === 1 ? 'producto' : 'productos'}
+              {tile.count} {unit(tile.count)}
             </span>
             <span class="tile__title">{tile.eyebrow}</span>
             <span class="tile__short">{tile.short}</span>

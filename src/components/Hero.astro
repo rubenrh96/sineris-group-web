@@ -4,13 +4,41 @@
 import { Image } from 'astro:assets';
 import Button from './Button.astro';
 import plantaImg from '../assets/products/planta-produccion.png';
+import { getLocale, route } from '../i18n';
 
-const facts = [
-  { value: '67% m.s.', label: 'Azúcar líquido, nuestro producto insignia' },
-  { value: 'hasta 82% m.s.', label: 'Jarabes de glucosa y glucosa-fructosa' },
-  { value: 'ICUMSA máx. 7', label: 'Azúcar líquido osmotizado y decolorado' },
-  { value: '< 48 h', label: 'Ficha técnica, muestra y oferta, en días laborables' },
-];
+const locale = getLocale(Astro.currentLocale);
+
+const t = {
+  es: {
+    badge: 'Corella, Navarra · Proveedor B2B con exportación internacional',
+    title: 'Soluciones inteligentes en',
+    titleEm: 'azúcares líquidos.',
+    lede: 'En Sineris Group SLU desarrollamos y producimos jarabes de alta concentración y soluciones edulcorantes de alto rendimiento — a partir de azúcares de caña, remolacha y glucosas derivadas del maíz — listas para incorporarse como materia prima en sus procesos.',
+    catalogue: 'Ver catálogo',
+    sample: 'Pedir muestra técnica',
+    facts: [
+      { value: '67% m.s.', label: 'Azúcar líquido, nuestro producto insignia' },
+      { value: 'hasta 82% m.s.', label: 'Jarabes de glucosa y glucosa-fructosa' },
+      { value: 'ICUMSA máx. 7', label: 'Azúcar líquido osmotizado y decolorado' },
+      { value: '< 48 h', label: 'Ficha técnica, muestra y oferta, en días laborables' },
+    ],
+  },
+  en: {
+    badge: 'Corella, Navarre (Spain) · B2B supplier exporting internationally',
+    title: 'Smart solutions in',
+    titleEm: 'liquid sugars.',
+    lede: 'At Sineris Group SLU we develop and produce high-concentration syrups and high-performance sweetening solutions — from cane and beet sugars and maize-derived glucose — ready to go straight into your processes as a raw material.',
+    catalogue: 'View catalogue',
+    sample: 'Request a technical sample',
+    facts: [
+      { value: '67% DM', label: 'Liquid sugar, our flagship product' },
+      { value: 'up to 82% DM', label: 'Glucose and glucose-fructose syrups' },
+      { value: 'ICUMSA max. 7', label: 'Osmosis-treated, decolourised liquid sugar' },
+      { value: '< 48 h', label: 'Data sheet, sample and quote, on working days' },
+    ],
+  },
+}[locale];
+const facts = t.facts;
 ---
 
 <section class="hero">
@@ -30,23 +58,18 @@ const facts = [
     <div class="hero__copy">
       <p class="hero__badge" data-reveal>
         <span class="hero__dot" aria-hidden="true"></span>
-        Corella, Navarra · Proveedor B2B con exportación internacional
+        {t.badge}
       </p>
 
       <h1 data-reveal>
-        Soluciones inteligentes en <em>azúcares líquidos.</em>
+        {t.title} <em>{t.titleEm}</em>
       </h1>
 
-      <p class="hero__lede" data-reveal>
-        En Sineris Group SLU desarrollamos y producimos jarabes de alta concentración y
-        soluciones edulcorantes de alto rendimiento — a partir de azúcares de caña, remolacha y
-        glucosas derivadas del maíz — listas para incorporarse como materia prima en sus
-        procesos.
-      </p>
+      <p class="hero__lede" data-reveal>{t.lede}</p>
 
       <div class="hero__actions" data-reveal>
-        <Button href="/productos" variant="onInk">Ver catálogo</Button>
-        <Button href="/contacto" variant="ghostInk" arrow>Pedir muestra técnica</Button>
+        <Button href={route('products', locale)} variant="onInk">{t.catalogue}</Button>
+        <Button href={route('contact', locale)} variant="ghostInk" arrow>{t.sample}</Button>
       </div>
     </div>
   </div>

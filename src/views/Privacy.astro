@@ -1,0 +1,136 @@
+---
+// Draft legal copy — have counsel review before launch (this should be
+// verified against the actual data processing carried out via the
+// contact form and any analytics/cookies added later).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { company } from '../data/nav';
+import { getLocale, route } from '../i18n';
+
+const locale = getLocale(Astro.currentLocale);
+const COMPANY = company(locale);
+const spanishHref = route('privacy', 'es');
+
+const t = {
+  es: { title: 'Política de privacidad', description: 'Política de privacidad de Sineris Group SLU.' },
+  en: { title: 'Privacy policy', description: 'Privacy policy of Sineris Group SLU.' },
+}[locale];
+---
+
+<BaseLayout title={t.title} description={t.description}>
+  <header class="section section--tight">
+    <div class="wrap">
+      <SectionHeading level="h1">{t.title}</SectionHeading>
+    </div>
+  </header>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="prose">
+        {
+          locale === 'en' ? (
+            <>
+
+        <p class="legal-note">
+          This English translation is provided for information only. In the event of any
+          discrepancy, the <a href={spanishHref} class="link" hreflang="es" lang="es">Spanish
+          version</a> prevails.
+        </p>
+        <h2>1. Data controller</h2>
+        <p>
+          {COMPANY.name}, with its registered address in {COMPANY.addressLine}, is the controller
+          of the personal data provided through the contact form on this website. You can contact
+          us at <a href={`mailto:${COMPANY.email}`} class="link">{COMPANY.email}</a>.
+        </p>
+
+        <h2>2. Purpose of processing</h2>
+        <p>
+          The data provided through the contact form are used exclusively to handle your request
+          for information, a technical sample or a commercial offer, and to maintain any business
+          relationship that may result from it.
+        </p>
+
+        <h2>3. Legal basis</h2>
+        <p>
+          The legal basis for processing your data is your express consent, given by ticking the
+          acceptance box when submitting the contact form.
+        </p>
+
+        <h2>4. Data retention</h2>
+        <p>
+          The data will be kept for as long as there is a mutual interest in maintaining the
+          business relationship and, afterwards, for the periods required by law.
+        </p>
+
+        <h2>5. Your rights</h2>
+        <p>
+          You can exercise your rights of access, rectification, erasure, objection, restriction
+          and portability by emailing{' '}
+          <a href={`mailto:${COMPANY.email}`} class="link">{COMPANY.email}</a>, stating the right
+          you wish to exercise and attaching a copy of a document proving your identity.
+        </p>
+
+        <h2>6. Recipients</h2>
+        <p>
+          Your data will not be disclosed to third parties unless required by law, nor used for
+          automated decision-making.
+        </p>
+            </>
+          ) : (
+            <>
+        <h2>1. Responsable del tratamiento</h2>
+        <p>
+          {COMPANY.name}, con domicilio en {COMPANY.addressLine}, es responsable del tratamiento
+          de los datos personales facilitados a través del formulario de contacto de este sitio
+          web. Puede contactar con nosotros en{' '}
+          <a href={`mailto:${COMPANY.email}`} class="link">{COMPANY.email}</a>.
+        </p>
+
+        <h2>2. Finalidad del tratamiento</h2>
+        <p>
+          Los datos facilitados a través del formulario de contacto se utilizan exclusivamente
+          para gestionar su solicitud de información, muestra técnica u oferta comercial, y para
+          mantener la relación comercial que, en su caso, se derive de ella.
+        </p>
+
+        <h2>3. Legitimación</h2>
+        <p>
+          La base legal para el tratamiento de sus datos es su consentimiento expreso, otorgado al
+          marcar la casilla de aceptación al enviar el formulario de contacto.
+        </p>
+
+        <h2>4. Conservación de los datos</h2>
+        <p>
+          Los datos se conservarán mientras exista un interés mutuo para mantener la relación
+          comercial y, posteriormente, durante los plazos legalmente exigibles.
+        </p>
+
+        <h2>5. Derechos</h2>
+        <p>
+          Puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación y
+          portabilidad enviando un correo a{' '}
+          <a href={`mailto:${COMPANY.email}`} class="link">{COMPANY.email}</a>, indicando el
+          derecho que desea ejercer y adjuntando copia de un documento que acredite su identidad.
+        </p>
+
+        <h2>6. Destinatarios</h2>
+        <p>
+          Sus datos no se cederán a terceros salvo obligación legal, ni se utilizarán para
+          decisiones automatizadas.
+        </p>
+            </>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-note {
+    font-size: 0.9rem;
+    color: var(--muted);
+    border-left: 2px solid var(--border-strong);
+    padding-left: 1rem;
+  }
+</style>

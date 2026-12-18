@@ -1,0 +1,116 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Products from '../components/Products.astro';
+import PageHero from '../components/PageHero.astro';
+import campoCultivoImg from '../assets/products/campo-cultivo.png';
+import CategoryTabs from '../components/CategoryTabs.astro';
+import CategoryTiles from '../components/CategoryTiles.astro';
+import Sectors from '../components/Sectors.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { getCategories, getProducts, productPath } from '../data/products';
+import { COMPANY } from '../data/nav';
+import { getLocale } from '../i18n';
+
+const locale = getLocale(Astro.currentLocale);
+const PRODUCTS = getProducts(locale);
+const PRODUCT_CATEGORIES = getCategories(locale);
+
+const t = {
+  es: {
+    title: 'Catálogo de azúcares, jarabes, aceites e ingredientes',
+    description: 'Azúcar líquido e invertido, jarabes de glucosa, edulcorantes, aceites vegetales, almidón, ácido cítrico y fertilizantes líquidos para la industria.',
+    eyebrow: 'Catálogo',
+    heading: 'Ingredientes para su producción.',
+    lede: 'Elija una categoría para ver los productos: azúcares y jarabes, aceites vegetales, almidones y ácidos, y fertilizantes líquidos.',
+    fallbackCategory: 'Ingredientes para la industria alimentaria',
+    listName: 'Catálogo de productos Sineris Group',
+    cta: {
+      eyebrow: '¿No encuentra lo que busca?',
+      title: 'Desarrollamos formulaciones a medida.',
+      description: 'Cuéntenos la aplicación, la concentración objetivo y el volumen: nuestro equipo técnico prepara una propuesta específica.',
+    },
+  },
+  en: {
+    title: 'Sugars, syrups, oils and ingredients catalogue',
+    description: 'Liquid and invert sugar, glucose syrups, sweeteners, vegetable oils, starch, citric acid and liquid fertilisers for industry. Made in Spain.',
+    eyebrow: 'Catalogue',
+    heading: 'Ingredients for your production.',
+    lede: 'Choose a category to see the products: sugars and syrups, vegetable oils, starches and acids, and liquid fertilisers.',
+    fallbackCategory: 'Food industry ingredients',
+    listName: 'Sineris Group product catalogue',
+    cta: {
+      eyebrow: "Can't find what you need?",
+      title: 'We develop custom formulations.',
+      description: 'Tell us the application, target concentration and volume: our technical team will prepare a specific proposal.',
+    },
+  },
+}[locale];
+
+const productSchemas = await Promise.all(
+  PRODUCTS.map(async (product) => {
+    const image = product.image
+      ? await getImage({ src: product.image, width: 800, height: 600 })
+      : undefined;
+    const category = PRODUCT_CATEGORIES.find((c) => c.id === product.category);
+
+    const url = new URL(productPath(product.slug, locale), Astro.site).toString();
+
+    return {
+      '@type': 'Product',
+      '@id': `${url}#product`,
+      name: product.title,
+      description: product.description,
+      category: category?.eyebrow ?? t.fallbackCategory,
+      url,
+      ...(image && { image: new URL(image.src, Astro.site).toString() }),
+      brand: { '@type': 'Brand', name: COMPANY.name },
+      manufacturer: { '@id': new URL('/#organization', Astro.site).toString() },
+    };
+  })
+);
+
+const catalogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: t.listName,
+  inLanguage: locale,
+  itemListElement: productSchemas.map((product, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: product,
+  })),
+};
+---
+
+<BaseLayout title={t.title} description={t.description}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(catalogSchema)} />
+  <PageHero id="catalogo" eyebrow={t.eyebrow} image={campoCultivoImg} position="50% 70%">
+    {t.heading}
+    <p slot="lede">{t.lede}</p>
+  </PageHero>
+
+  <CategoryTabs />
+
+  <div class="section section--tight" data-category-tiles-wrap>
+    <div class="wrap">
+      <CategoryTiles />
+    </div>
+  </div>
+
+  {
+    PRODUCT_CATEGORIES.map((cat, index) => (
+      <Products
+        category={cat.id}
+        level="h2"
+        surface={index % 2 === 1}
+      />
+    ))
+  }
+
+  <Sectors />
+  <FAQ />
+  <CTA eyebrow={t.cta.eyebrow} title={t.cta.title} description={t.cta.description} />
+</BaseLayout>
+
