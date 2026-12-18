@@ -9,9 +9,11 @@ interface Props {
   surface?: boolean;
   level?: 'h1' | 'h2';
   featuredSlugs?: string[];
+  /** Leave this product out (a product page lists the rest of its family). */
+  excludeSlug?: string;
 }
 
-const { category, limit, surface = false, level = 'h2', featuredSlugs } = Astro.props;
+const { category, limit, surface = false, level = 'h2', featuredSlugs, excludeSlug } = Astro.props;
 
 let items: typeof PRODUCTS;
 let isPreview: boolean;
@@ -28,7 +30,9 @@ if (featuredSlugs) {
     lede: 'Azúcares y jarabes, aceites vegetales, fertilizantes líquidos y otros ingredientes, fabricados bajo el mismo control analítico y la misma documentación técnica.',
   };
 } else {
-  const scoped = category ? PRODUCTS.filter((product) => product.category === category) : PRODUCTS;
+  const scoped = (
+    category ? PRODUCTS.filter((product) => product.category === category) : PRODUCTS
+  ).filter((product) => product.slug !== excludeSlug);
   items = limit ? scoped.slice(0, limit) : scoped;
   isPreview = Boolean(limit && limit < scoped.length);
   meta = category

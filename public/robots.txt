@@ -1,3 +1,48 @@
+# Sineris Group SLU — the whole site is open to search engines and AI assistants.
+# The AI crawlers are named one by one so the permission is explicit.
+
+# OpenAI: ChatGPT search results (OpenAI recommends allowing it)
+User-agent: OAI-SearchBot
+Allow: /
+
+# OpenAI: pages a ChatGPT user asks it to open
+User-agent: ChatGPT-User
+Allow: /
+
+# OpenAI: model training
+User-agent: GPTBot
+Allow: /
+
+# Anthropic (Claude)
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Google Gemini and AI Overviews
+User-agent: Google-Extended
+Allow: /
+
+# Apple Intelligence
+User-agent: Applebot-Extended
+Allow: /
+
+# Microsoft Bing (also feeds Copilot and part of ChatGPT search)
+User-agent: Bingbot
+Allow: /
+
+# Everyone else
 User-agent: *
 Allow: /
 

@@ -3,6 +3,8 @@ import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import { COMPANY } from '../data/nav';
+import { getImage } from 'astro:assets';
+import logoImg from '../assets/brand/sineris-logo-dark-square.png';
 
 interface Props {
   title: string;
@@ -20,19 +22,71 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(image, Astro.site);
 const siteTitle = `${title} · ${COMPANY.name}`;
 
+// Who the company is, in the format Google, Bing and AI assistants read
+// (schema.org). Product pages point to it as manufacturer through its @id.
+// Only facts already on the site: add the street address, phone, VAT number
+// and LinkedIn here once the company confirms them.
+const siteURL = new URL('/', Astro.site).toString();
+const logo = await getImage({ src: logoImg, width: 512, height: 512, format: 'png' });
+
 const organizationSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: COMPANY.name,
-  url: Astro.site?.toString(),
-  email: COMPANY.email,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Corella',
-    addressRegion: 'Navarra',
-    addressCountry: 'ES',
-  },
-  industry: 'Fabricación de ingredientes y edulcorantes para la industria alimentaria',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteURL}#organization`,
+      name: COMPANY.name,
+      legalName: COMPANY.legalName,
+      alternateName: ['Sineris Group', COMPANY.shortName],
+      url: siteURL,
+      logo: {
+        '@type': 'ImageObject',
+        url: new URL(logo.src, Astro.site).toString(),
+        width: 512,
+        height: 512,
+      },
+      image: new URL('/og-image.jpg', Astro.site).toString(),
+      description: COMPANY.description,
+      email: COMPANY.email,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Corella',
+        addressRegion: 'Navarra',
+        addressCountry: 'ES',
+      },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        email: COMPANY.email,
+        availableLanguage: ['es'],
+        hoursAvailable: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+          opens: '09:00',
+          closes: '18:00',
+        },
+      },
+      knowsAbout: [
+        'Azúcar líquido',
+        'Azúcar invertido',
+        'Jarabes de glucosa y glucosa-fructosa',
+        'Maltodextrinas',
+        'Edulcorantes',
+        'Aceites vegetales',
+        'Almidones',
+        'Ácido cítrico',
+        'Fertilizantes líquidos',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteURL}#website`,
+      url: siteURL,
+      name: COMPANY.name,
+      inLanguage: 'es-ES',
+      publisher: { '@id': `${siteURL}#organization` },
+    },
+  ],
 };
 ---
 
@@ -47,6 +101,11 @@ const organizationSchema = {
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href={canonicalURL} />
+    <!-- Only Spanish exists today. When the English pages are added, list each
+         page's /en twin here with hreflang="en". -->
+    <link rel="alternate" hreflang="es" href={canonicalURL} />
+    <link rel="alternate" hreflang="x-default" href={canonicalURL} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
 
     <title>{siteTitle}</title>

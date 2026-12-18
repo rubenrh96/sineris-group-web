@@ -1,0 +1,173 @@
+---
+// One page per product, so each one has its own address, title and
+// description for Google, Bing and AI assistants (ChatGPT, Perplexity…) to
+// find and cite. Built only from existing components and styles: same look as
+// the rest of the site.
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import Button from '../../components/Button.astro';
+import Products from '../../components/Products.astro';
+import CTA from '../../components/CTA.astro';
+import {
+  PRODUCTS,
+  PRODUCT_CATEGORIES,
+  PRODUCT_SEO,
+  productPath,
+  type Product,
+} from '../../data/products';
+import { COMPANY } from '../../data/nav';
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const category = PRODUCT_CATEGORIES.find((c) => c.id === product.category)!;
+const seo = PRODUCT_SEO[product.slug];
+const pageURL = new URL(productPath(product.slug), Astro.site).toString();
+const siteURL = new URL('/', Astro.site).toString();
+
+const [ratioW, ratioH] = (product.imageRatio ?? '3 / 2').split('/').map((n) => Number(n.trim()));
+const imageHeight = Math.round((800 * ratioH) / ratioW);
+const ogImage = product.image
+  ? await getImage({ src: product.image, width: 1200, height: 630, format: 'jpg' })
+  : undefined;
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Product',
+      '@id': `${pageURL}#product`,
+      name: product.title,
+      description: product.description,
+      category: category.eyebrow,
+      url: pageURL,
+      ...(ogImage && { image: new URL(ogImage.src, Astro.site).toString() }),
+      brand: { '@type': 'Brand', name: COMPANY.name },
+      manufacturer: { '@id': `${siteURL}#organization` },
+      additionalProperty: {
+        '@type': 'PropertyValue',
+        name: 'Especificación',
+        value: product.spec,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: siteURL },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Productos',
+          item: new URL('/productos', Astro.site).toString(),
+        },
+        { '@type': 'ListItem', position: 3, name: product.title, item: pageURL },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={seo.title} description={seo.description} image={ogImage?.src}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(productSchema)} />
+
+  <section class="section product-page">
+    <div class="wrap product-page__grid">
+      {
+        product.image && (
+          <Image
+            src={product.image}
+            alt={`${product.title}: ${product.description}`}
+            width={800}
+            height={imageHeight}
+            position={product.imagePosition ?? 'center'}
+            style={[
+              product.imagePosition && `object-position: ${product.imagePosition}`,
+              product.imageRatio && `aspect-ratio: ${product.imageRatio}`,
+            ]
+              .filter(Boolean)
+              .join('; ') || undefined}
+            loading="eager"
+            class="product-page__image"
+          />
+        )
+      }
+
+      <div class="product-page__copy" data-reveal>
+        <Eyebrow>{category.eyebrow}</Eyebrow>
+        <h1>{product.title}</h1>
+        <p>{product.description}</p>
+        <p class="product-page__spec">{product.spec}</p>
+        <div class="product-page__actions">
+          <Button href={`/contacto?producto=${product.slug}`} arrow>Solicitar ficha técnica</Button>
+          <Button href={`/productos#${category.id}`} variant="secondary">Ver toda la familia</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    PRODUCTS.some((p) => p.category === product.category && p.slug !== product.slug) && (
+      <Products category={product.category} excludeSlug={product.slug} surface />
+    )
+  }
+
+  <CTA />
+</BaseLayout>
+
+<style>
+  .product-page__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .product-page__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius-m);
+    border: 1px solid var(--border);
+  }
+
+  .product-page__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.3rem;
+    max-width: 34rem;
+  }
+
+  .product-page__copy p {
+    font-size: 1.0625rem;
+  }
+
+  .product-page__copy .product-page__spec {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--muted-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.25em 0.75em;
+  }
+
+  .product-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 900px) {
+    .product-page__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

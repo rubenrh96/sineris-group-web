@@ -264,3 +264,93 @@ export const PRODUCTS: Product[] = [
     image: fertilizantesLiquidosImg,
   },
 ];
+
+/**
+ * Search-engine and AI-assistant copy for each product's own page
+ * (/productos/<slug>). The title gets " · Sineris Group SLU" appended by the
+ * layout, so keep it short; the description is the snippet Google, Bing and
+ * ChatGPT show, so keep it under ~155 characters. Only facts already stated on
+ * the site — no invented specs.
+ */
+export const PRODUCT_SEO: Record<string, { title: string; description: string }> = {
+  'azucar-liquido': {
+    title: 'Azúcar líquido 67% m.s. para industria',
+    description: 'Jarabe concentrado de sacarosa al 67% de materia seca, estándar y decolorado, listo para dosificar. Fabricado en Corella (Navarra). Pida ficha técnica.',
+  },
+  'azucar-liquido-osmotizado': {
+    title: 'Azúcar líquido osmotizado ICUMSA máx. 7',
+    description: 'Azúcar líquido osmotizado y decolorado, ICUMSA máx. 7, para bebidas espirituosas y aplicaciones de alta exigencia visual. Ficha técnica y muestra.',
+  },
+  'azucar-invertido': {
+    title: 'Azúcar invertido hasta 81% m.s.',
+    description: 'Jarabes de azúcar invertido ORO, DECO e invertido parcial, hasta 81% m.s., por proceso enzimático o ácido según aplicación. Fabricados en Navarra.',
+  },
+  'glucosa-fructosa': {
+    title: 'Jarabe de glucosa y glucosa-fructosa',
+    description: 'Jarabes de glucosa y mezclas glucosa-fructosa derivados del maíz, hasta 82% m.s., para bollería, bebidas y conservas. Ficha técnica sin compromiso.',
+  },
+  maltodextrinas: {
+    title: 'Maltodextrinas y jarabes de maíz',
+    description: 'Maltodextrinas y jarabes de maíz en distintos grados de dextrosa equivalente (DE) para aportar cuerpo, textura y estabilidad a sus formulaciones.',
+  },
+  'formulaciones-a-medida': {
+    title: 'Jarabes y mezclas edulcorantes a medida',
+    description: 'Jarabes y mezclas edulcorantes desarrollados con su equipo técnico según aplicación, concentración y volumen. Propuesta específica de Sineris Group.',
+  },
+  'azucar-en-grano': {
+    title: 'Azúcar cristal en grano para industria',
+    description: 'Azúcar cristal en diferentes granulometrías, en formato sólido, para la industria alimentaria. Ficha técnica y oferta en menos de 48 horas laborables.',
+  },
+  'edulcorantes-solidos': {
+    title: 'Edulcorantes de alta intensidad',
+    description: 'Edulcorantes sólidos de alta intensidad para la industria alimentaria: sucralosa, aspartamo, stevia y otros. Solicite ficha técnica y muestra.',
+  },
+  'aceite-oliva': {
+    title: 'Aceite de oliva para la industria alimentaria',
+    description: 'Aceite de oliva de uso alimentario para fabricantes de alimentos y bebidas, en distintas calidades según aplicación. Pida ficha técnica y oferta.',
+  },
+  'aceite-girasol': {
+    title: 'Aceite de girasol refinado para industria',
+    description: 'Aceite de girasol refinado de grado alimentario, apto para fritura y procesado industrial. Suministro a fabricantes de alimentos. Pida ficha técnica.',
+  },
+  'aceite-soja': {
+    title: 'Aceite de soja de grado alimentario',
+    description: 'Aceite de soja de uso alimentario con buena estabilidad térmica, para fabricantes de alimentos y bebidas. Solicite ficha técnica y oferta.',
+  },
+  'aceite-colza': {
+    title: 'Aceite de colza refinado para industria',
+    description: 'Aceite de colza refinado de grado alimentario y perfil nutricional equilibrado, para fabricantes de alimentos. Solicite ficha técnica y oferta.',
+  },
+  'aceite-coco': {
+    title: 'Aceite de coco para repostería y snacks',
+    description: 'Aceite de coco de grado alimentario, sólido a temperatura ambiente, para repostería, snacks y procesado industrial. Pida ficha técnica y oferta.',
+  },
+  'aceite-aguacate': {
+    title: 'Aceite de aguacate de grado alimentario',
+    description: 'Aceite de aguacate de alta calidad y grado alimentario para aplicaciones gourmet y fabricantes de alimentos. Solicite ficha técnica y oferta.',
+  },
+  'aceite-pepita-uva': {
+    title: 'Aceite de pepita de uva para industria',
+    description: 'Aceite de pepita de uva de grado alimentario, ligero y de sabor neutro, para fabricantes de alimentos. Solicite ficha técnica y oferta.',
+  },
+  almidon: {
+    title: 'Almidón nativo y modificado para industria',
+    description: 'Almidones nativos y modificados para texturizar y estabilizar formulaciones alimentarias. Ficha técnica y muestra en menos de 48 horas laborables.',
+  },
+  'acido-citrico': {
+    title: 'Ácido cítrico de grado alimentario',
+    description: 'Ácido cítrico de grado alimentario en formato sólido, regulador de acidez y conservante natural para la industria. Solicite ficha técnica.',
+  },
+  'fertilizantes-liquidos': {
+    title: 'Fertilizantes líquidos a medida',
+    description: 'Fertilizantes líquidos para todo tipo de cultivo y plantación, con formulaciones a medida según su cultivo. Fabricados en Corella (Navarra).',
+  },
+};
+
+for (const product of PRODUCTS) {
+  if (!PRODUCT_SEO[product.slug]) {
+    throw new Error(`Falta el título y la descripción SEO del producto "${product.slug}" en PRODUCT_SEO.`);
+  }
+}
+
+export const productPath = (slug: string) => `/productos/${slug}`;

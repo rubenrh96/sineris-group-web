@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import ImagePlaceholder from './ImagePlaceholder.astro';
-import type { Product } from '../data/products';
+import { productPath, type Product } from '../data/products';
 
 interface Props {
   product: Product;
@@ -16,20 +16,22 @@ const imageHeight = Math.round((640 * ratioH) / ratioW);
 <article class="product-card" data-reveal>
   {
     product.image ? (
-      <Image
-        src={product.image}
-        alt={`${product.title}: ${product.description}`}
-        width={640}
-        height={imageHeight}
-        position={product.imagePosition ?? 'center'}
-        style={[
-          product.imagePosition && `object-position: ${product.imagePosition}`,
-          product.imageRatio && `aspect-ratio: ${product.imageRatio}`,
-        ]
-          .filter(Boolean)
-          .join('; ') || undefined}
-        class="product-card__image product-card__image--photo"
-      />
+      <a href={productPath(product.slug)} class="product-card__media" aria-label={`Ver ${product.title}`}>
+        <Image
+          src={product.image}
+          alt={`${product.title}: ${product.description}`}
+          width={640}
+          height={imageHeight}
+          position={product.imagePosition ?? 'center'}
+          style={[
+            product.imagePosition && `object-position: ${product.imagePosition}`,
+            product.imageRatio && `aspect-ratio: ${product.imageRatio}`,
+          ]
+            .filter(Boolean)
+            .join('; ') || undefined}
+          class="product-card__image product-card__image--photo"
+        />
+      </a>
     ) : (
       <ImagePlaceholder
         caption={`Fotografía de producto: ${product.title.toLowerCase()}.`}
@@ -61,6 +63,11 @@ const imageHeight = Math.round((640 * ratioH) / ratioW);
     display: flex;
     flex-direction: column;
     gap: 1.1rem;
+  }
+
+  .product-card__media {
+    display: block;
+    border-radius: var(--radius-m);
   }
 
   .product-card__image {

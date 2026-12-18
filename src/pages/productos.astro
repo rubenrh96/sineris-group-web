@@ -8,7 +8,7 @@ import CategoryTiles from '../components/CategoryTiles.astro';
 import Sectors from '../components/Sectors.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
-import { PRODUCTS, PRODUCT_CATEGORIES } from '../data/products';
+import { PRODUCTS, PRODUCT_CATEGORIES, productPath } from '../data/products';
 import { COMPANY } from '../data/nav';
 
 const productSchemas = await Promise.all(
@@ -18,13 +18,18 @@ const productSchemas = await Promise.all(
       : undefined;
     const category = PRODUCT_CATEGORIES.find((c) => c.id === product.category);
 
+    const url = new URL(productPath(product.slug), Astro.site).toString();
+
     return {
       '@type': 'Product',
+      '@id': `${url}#product`,
       name: product.title,
       description: product.description,
       category: category?.eyebrow ?? 'Ingredientes para la industria alimentaria',
+      url,
       ...(image && { image: new URL(image.src, Astro.site).toString() }),
       brand: { '@type': 'Brand', name: COMPANY.name },
+      manufacturer: { '@id': new URL('/#organization', Astro.site).toString() },
     };
   })
 );
@@ -42,8 +47,8 @@ const catalogSchema = {
 ---
 
 <BaseLayout
-  title="Productos"
-  description="Azúcares y jarabes, aceites vegetales, fertilizantes líquidos, almidones y ácido cítrico: catálogo completo de Sineris Group."
+  title="Catálogo de azúcares, jarabes, aceites e ingredientes"
+  description="Azúcar líquido e invertido, jarabes de glucosa, edulcorantes, aceites vegetales, almidón, ácido cítrico y fertilizantes líquidos para la industria."
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(catalogSchema)} />
   <header id="catalogo" class="section section--tight products-page__head">

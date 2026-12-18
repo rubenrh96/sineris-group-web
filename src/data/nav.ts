@@ -8,7 +8,10 @@ export const NAV_LINKS = [
 
 export const COMPANY = {
   name: 'Sineris Group SLU',
+  legalName: 'SINERIS GROUP SLU',
   shortName: 'Sineris',
+  description:
+    'Fabricante de azúcar líquido, azúcar invertido, jarabes de glucosa y glucosa-fructosa y soluciones edulcorantes para la industria alimentaria, con planta en Corella (Navarra) y exportación internacional. También suministra aceites vegetales, almidones, ácido cítrico y fertilizantes líquidos.',
   domain: 'sinerisgroup.com',
   email: 'c.delgado@sinerisgroup.com',
   addressLine: 'Corella, Navarra, España',
