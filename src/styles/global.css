@@ -274,6 +274,17 @@ p {
   border-color: var(--paper);
 }
 
+.btn-ghost-ink {
+  --btn-fg: #fff;
+  --btn-bg: transparent;
+  border-color: rgb(255 255 255 / 0.4);
+}
+
+.btn-ghost-ink:hover {
+  border-color: #fff;
+  background: rgb(255 255 255 / 0.08);
+}
+
 .btn__icon {
   transition: transform 0.35s var(--ease);
 }
@@ -346,17 +357,18 @@ p {
 .skip-link {
   position: absolute;
   left: 1rem;
-  top: -3rem;
+  top: 1rem;
+  transform: translateY(-200%);
   background: var(--ink);
   color: var(--ink-inverse);
   padding: 0.75em 1.25em;
   border-radius: var(--radius-s);
   z-index: 100;
-  transition: top 0.25s var(--ease);
+  transition: transform 0.25s var(--ease);
 }
 
 .skip-link:focus {
-  top: 1rem;
+  transform: none;
 }
 
 :focus-visible {

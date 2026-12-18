@@ -1,7 +1,7 @@
 ---
 interface Props {
   href: string;
-  variant?: 'primary' | 'secondary' | 'onInk';
+  variant?: 'primary' | 'secondary' | 'onInk' | 'ghostInk';
   arrow?: boolean;
   class?: string;
 }
@@ -9,7 +9,13 @@ interface Props {
 const { href, variant = 'primary', arrow = false, class: className = '' } = Astro.props;
 
 const variantClass =
-  variant === 'secondary' ? 'btn-secondary' : variant === 'onInk' ? 'btn-on-ink' : '';
+  variant === 'secondary'
+    ? 'btn-secondary'
+    : variant === 'onInk'
+      ? 'btn-on-ink'
+      : variant === 'ghostInk'
+        ? 'btn-ghost-ink'
+        : '';
 ---
 
 <a href={href} class:list={['btn', variantClass, className]}>

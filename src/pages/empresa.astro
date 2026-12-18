@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHeading from '../components/SectionHeading.astro';
+import PageHero from '../components/PageHero.astro';
+import plantaImg from '../assets/products/planta-produccion.png';
 import MediaCopy from '../components/MediaCopy.astro';
 import Timeline from '../components/Timeline.astro';
 import Gallery from '../components/Gallery.astro';
@@ -13,18 +14,14 @@ import campoCultivoImg from '../assets/products/campo-cultivo.png';
   title="Quiénes somos: fabricante de jarabes en Corella"
   description="Sineris Group SLU: socio técnico de fabricantes de alimentos y bebidas, especializado en jarabes de alta concentración y soluciones edulcorantes."
 >
-  <header class="section section--tight">
-    <div class="wrap">
-      <SectionHeading eyebrow="Empresa" level="h1">
-        Un socio técnico, no un simple proveedor de materia prima.
-        <p slot="lede">
-          Sineris Group SLU desarrolla y produce jarabes de alta concentración y soluciones
-          edulcorantes de alto rendimiento para fabricantes de alimentos y bebidas en mercados
-          internacionales.
-        </p>
-      </SectionHeading>
-    </div>
-  </header>
+  <PageHero eyebrow="Empresa" image={plantaImg} position="30% 50%">
+    Un socio técnico, no un simple proveedor de materia prima.
+    <p slot="lede">
+      Sineris Group SLU desarrolla y produce jarabes de alta concentración y soluciones
+      edulcorantes de alto rendimiento para fabricantes de alimentos y bebidas en mercados
+      internacionales.
+    </p>
+  </PageHero>
 
   <MediaCopy
     eyebrow="Origen"

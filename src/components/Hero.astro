@@ -1,11 +1,32 @@
 ---
+// Full-bleed opening on the real plant photograph, with the figures a buyer
+// checks first (all already stated in the catalogue) set as a strip below.
 import { Image } from 'astro:assets';
 import Button from './Button.astro';
-import azucarLiquidoImg from '../assets/products/azucar-liquido.png';
+import plantaImg from '../assets/products/planta-produccion.png';
+
+const facts = [
+  { value: '67% m.s.', label: 'Azúcar líquido, nuestro producto insignia' },
+  { value: 'hasta 82% m.s.', label: 'Jarabes de glucosa y glucosa-fructosa' },
+  { value: 'ICUMSA máx. 7', label: 'Azúcar líquido osmotizado y decolorado' },
+  { value: '< 48 h', label: 'Ficha técnica, muestra y oferta, en días laborables' },
+];
 ---
 
 <section class="hero">
-  <div class="wrap hero__grid">
+  <Image
+    src={plantaImg}
+    alt=""
+    width={1844}
+    height={853}
+    widths={[768, 1280, 1844]}
+    sizes="100vw"
+    class="hero__bg"
+    loading="eager"
+    fetchpriority="high"
+  />
+
+  <div class="wrap hero__inner">
     <div class="hero__copy">
       <p class="hero__badge" data-reveal>
         <span class="hero__dot" aria-hidden="true"></span>
@@ -24,47 +45,71 @@ import azucarLiquidoImg from '../assets/products/azucar-liquido.png';
       </p>
 
       <div class="hero__actions" data-reveal>
-        <Button href="/productos">Ver catálogo</Button>
-        <Button href="/contacto" variant="secondary" arrow>Pedir muestra técnica</Button>
+        <Button href="/productos" variant="onInk">Ver catálogo</Button>
+        <Button href="/contacto" variant="ghostInk" arrow>Pedir muestra técnica</Button>
       </div>
     </div>
+  </div>
 
-    <div class="hero__media" data-reveal>
-      <Image
-        src={azucarLiquidoImg}
-        alt="Azúcares líquidos: soluciones concentradas de sacarosa de alta pureza, con caña de azúcar y un vaso de precipitados."
-        width={900}
-        height={600}
-        class="hero__image"
-        loading="eager"
-        fetchpriority="high"
-      />
-      <div class="hero__card">
-        <span class="hero__card-label">Producto insignia</span>
-        <p class="hero__card-title">Azúcar Líquido 67 · 67% m.s.</p>
-      </div>
-    </div>
+  <div class="hero__facts">
+    <dl class="wrap hero__facts-grid">
+      {
+        facts.map((fact) => (
+          <div class="hero__fact">
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-block-start: clamp(3rem, 7vw, 5.5rem);
-    padding-block-end: clamp(3.5rem, 8vw, 7rem);
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    /* Fill the first screen under the sticky navbar so the facts strip shows. */
+    min-height: clamp(36rem, calc(100svh - 86px), 56rem);
+    background: var(--ink);
+    color: var(--ink-inverse);
+    overflow: hidden;
   }
 
-  .hero__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
-    gap: clamp(2.5rem, 6vw, 5rem);
+  .hero :global(.hero__bg) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 30% 50%;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgb(11 15 20 / 0.92) 0%, rgb(11 15 20 / 0.78) 42%, rgb(11 15 20 / 0.3) 100%),
+      linear-gradient(0deg, rgb(11 15 20 / 0.85) 0%, rgb(11 15 20 / 0) 40%);
+  }
+
+  .hero__inner {
+    flex: 1;
+    display: flex;
     align-items: center;
+    padding-block: clamp(3rem, 6vw, 5rem) clamp(2.5rem, 4vw, 3.5rem);
   }
 
   .hero__copy {
     display: flex;
     flex-direction: column;
     gap: 1.6rem;
-    max-width: 34rem;
+    max-width: 46rem;
   }
 
   .hero__badge {
@@ -73,33 +118,36 @@ import azucarLiquidoImg from '../assets/products/azucar-liquido.png';
     gap: 0.55rem;
     align-self: flex-start;
     font-size: 0.85rem;
-    color: var(--muted);
-    border: 1px solid var(--border);
+    color: var(--ink-inverse);
+    border: 1px solid rgb(255 255 255 / 0.22);
     border-radius: 999px;
     padding: 0.5em 1em;
-    background: var(--paper);
+    background: rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(6px);
   }
 
   .hero__dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--accent);
+    background: #8fb0ff;
     flex-shrink: 0;
   }
 
   .hero h1 {
-    max-width: 18ch;
+    max-width: 20ch;
+    color: #fff;
   }
 
   .hero h1 em {
-    color: var(--accent);
-    font-style: italic;
+    font-style: normal;
+    color: #a9c0f5;
   }
 
   .hero__lede {
     font-size: 1.0625rem;
     max-width: 36rem;
+    color: #c9d1db;
   }
 
   .hero__actions {
@@ -109,59 +157,66 @@ import azucarLiquidoImg from '../assets/products/azucar-liquido.png';
     margin-top: 0.5rem;
   }
 
-  .hero__media {
-    position: relative;
+  .hero__facts {
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+    background: rgb(11 15 20 / 0.55);
+    backdrop-filter: blur(8px);
   }
 
-  .hero__image {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    border-radius: var(--radius-m);
-    border: 1px solid var(--border);
+  .hero__facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
   }
 
-  .hero__card {
-    position: absolute;
-    left: clamp(-1rem, -3vw, 0rem);
-    bottom: clamp(-1.25rem, -3vw, -0.5rem);
-    background: var(--paper);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-soft);
-    border-radius: var(--radius-m);
-    padding: 1.1rem 1.4rem;
-    max-width: 15rem;
+  .hero__fact {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    padding: clamp(1.4rem, 2.5vw, 2rem) clamp(1rem, 2vw, 1.75rem);
+    border-left: 1px solid rgb(255 255 255 / 0.12);
   }
 
-  .hero__card-label {
-    display: block;
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted-soft);
-    margin-bottom: 0.35rem;
+  .hero__fact:first-child {
+    border-left: 0;
+    padding-left: 0;
   }
 
-  .hero__card-title {
+  .hero__fact dd {
     font-family: var(--font-display);
-    font-size: 1.05rem;
-    color: var(--ink);
+    font-size: clamp(1.5rem, 1.2vw + 1rem, 2.1rem);
+    line-height: 1.1;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  .hero__fact dt {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: #aeb8c4;
+    max-width: 17rem;
   }
 
   @media (max-width: 900px) {
-    .hero__grid {
-      grid-template-columns: 1fr;
+    .hero {
+      min-height: 0;
     }
 
-    .hero__media {
-      order: -1;
+    .hero::before {
+      background: linear-gradient(180deg, rgb(11 15 20 / 0.7) 0%, rgb(11 15 20 / 0.9) 100%);
     }
 
-    .hero__card {
-      position: static;
-      margin-top: 1rem;
-      max-width: none;
+    .hero__facts-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero__fact:nth-child(odd) {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .hero__fact:nth-child(n + 3) {
+      border-top: 1px solid rgb(255 255 255 / 0.12);
     }
   }
 </style>

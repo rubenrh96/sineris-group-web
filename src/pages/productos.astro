@@ -2,7 +2,8 @@
 import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Products from '../components/Products.astro';
-import SectionHeading from '../components/SectionHeading.astro';
+import PageHero from '../components/PageHero.astro';
+import campoCultivoImg from '../assets/products/campo-cultivo.png';
 import CategoryTabs from '../components/CategoryTabs.astro';
 import CategoryTiles from '../components/CategoryTiles.astro';
 import Sectors from '../components/Sectors.astro';
@@ -51,17 +52,13 @@ const catalogSchema = {
   description="Azúcar líquido e invertido, jarabes de glucosa, edulcorantes, aceites vegetales, almidón, ácido cítrico y fertilizantes líquidos para la industria."
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(catalogSchema)} />
-  <header id="catalogo" class="section section--tight products-page__head">
-    <div class="wrap">
-      <SectionHeading eyebrow="Catálogo" level="h1">
-        Ingredientes para su producción.
-        <p slot="lede">
-          Elija una categoría para ver los productos: azúcares y jarabes, aceites vegetales,
-          almidones y ácidos, y fertilizantes líquidos.
-        </p>
-      </SectionHeading>
-    </div>
-  </header>
+  <PageHero id="catalogo" eyebrow="Catálogo" image={campoCultivoImg} position="50% 70%">
+    Ingredientes para su producción.
+    <p slot="lede">
+      Elija una categoría para ver los productos: azúcares y jarabes, aceites vegetales,
+      almidones y ácidos, y fertilizantes líquidos.
+    </p>
+  </PageHero>
 
   <CategoryTabs />
 

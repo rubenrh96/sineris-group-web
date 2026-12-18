@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Button from './Button.astro';
+import envasadoImg from '../assets/facility/linea-envasado.png';
 import { COMPANY } from '../data/nav';
 
 interface Props {
@@ -18,6 +20,7 @@ const {
 <section class="section cta">
   <div class="wrap">
     <div class="cta__card" data-reveal>
+      <Image src={envasadoImg} alt="" width={900} height={700} class="cta__bg" />
       <div class="cta__copy">
         {eyebrow && <span class="eyebrow">{eyebrow}</span>}
         <h2>{title}</h2>
@@ -25,8 +28,8 @@ const {
       </div>
 
       <div class="cta__actions">
-        <Button href="/contacto">Solicitar cotización</Button>
-        <a href={`mailto:${COMPANY.email}`} class="btn btn-secondary">{COMPANY.email}</a>
+        <Button href="/contacto" variant="onInk">Solicitar cotización</Button>
+        <a href={`mailto:${COMPANY.email}`} class="btn btn-ghost-ink">{COMPANY.email}</a>
       </div>
     </div>
   </div>
@@ -34,8 +37,10 @@ const {
 
 <style>
   .cta__card {
-    background: var(--surface);
-    border: 1px solid var(--border);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--ink);
     border-radius: var(--radius-l);
     padding: clamp(2.5rem, 6vw, 4.5rem);
     display: flex;
@@ -45,6 +50,17 @@ const {
     flex-wrap: wrap;
   }
 
+  .cta__card :global(.cta__bg) {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: -1;
+    width: 60%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 70%);
+  }
+
   .cta__copy {
     display: flex;
     flex-direction: column;
@@ -52,13 +68,30 @@ const {
     max-width: 34rem;
   }
 
+  .cta__copy h2 {
+    color: #fff;
+  }
+
   .cta__copy p {
     font-size: 1.0625rem;
+    color: #c9d1db;
+  }
+
+  .cta__copy .eyebrow {
+    color: #a9c0f5;
   }
 
   .cta__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.9rem;
+  }
+
+  @media (max-width: 760px) {
+    .cta__card :global(.cta__bg) {
+      width: 100%;
+      opacity: 0.22;
+      mask-image: none;
+    }
   }
 </style>

@@ -1,28 +1,35 @@
 ---
+// The four steps from enquiry to delivery, each shown with a photograph of
+// where it happens (lab, plant, packing line).
+import { Image } from 'astro:assets';
 import SectionHeading from './SectionHeading.astro';
+import profesionalLaboratorioImg from '../assets/facility/profesional-laboratorio.png';
+import laboratorioImg from '../assets/facility/laboratorio.png';
+import plantaImg from '../assets/products/planta-produccion.png';
+import envasadoImg from '../assets/facility/linea-envasado.png';
 
 const steps = [
   {
-    n: '01',
     title: 'Consulta técnica',
     description: 'Nos cuenta su aplicación, concentración objetivo y volumen estimado.',
+    image: profesionalLaboratorioImg,
   },
   {
-    n: '02',
     title: 'Formulación y muestra',
     description: 'Preparamos ficha técnica y muestra de laboratorio en menos de 48 horas.',
+    image: laboratorioImg,
   },
   {
-    n: '03',
     title: 'Producción controlada',
     description: 'Fabricamos bajo estándares de calidad y seguridad alimentaria, con trazabilidad por lote.',
+    image: plantaImg,
   },
   {
-    n: '04',
     title: 'Logística y entrega',
     description: 'Coordinamos transporte y documentación técnica completa hasta su planta.',
+    image: envasadoImg,
   },
-] as const;
+];
 ---
 
 <section class="section section--surface timeline">
@@ -33,11 +40,16 @@ const steps = [
 
     <ol class="timeline__steps">
       {
-        steps.map((step) => (
+        steps.map((step, index) => (
           <li class="timeline__step" data-reveal>
-            <span class="timeline__number">{step.n}</span>
-            <h3>{step.title}</h3>
-            <p>{step.description}</p>
+            <div class="timeline__media">
+              <Image src={step.image} alt="" width={560} height={420} class="timeline__image" />
+              <span class="timeline__badge">Paso {index + 1}</span>
+            </div>
+            <div class="timeline__body">
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </div>
           </li>
         ))
       }
@@ -50,34 +62,63 @@ const steps = [
     margin-top: clamp(2.5rem, 5vw, 4rem);
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: clamp(1.5rem, 3vw, 2.5rem);
+    gap: clamp(1rem, 2vw, 1.5rem);
   }
 
   .timeline__step {
-    position: relative;
-    padding-top: 1.75rem;
-    border-top: 1px solid var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    overflow: hidden;
   }
 
-  .timeline__number {
-    display: block;
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1.1rem;
-    color: var(--accent);
-    margin-bottom: 0.9rem;
+  .timeline__media {
+    position: relative;
+  }
+
+  .timeline__media :global(.timeline__image) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .timeline__badge {
+    position: absolute;
+    left: 0.9rem;
+    top: 0.9rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    background: rgb(255 255 255 / 0.92);
+    border-radius: 999px;
+    padding: 0.3em 0.8em;
+  }
+
+  .timeline__body {
+    padding: 1.25rem 1.35rem 1.5rem;
   }
 
   .timeline__step h3 {
-    font-size: 1.1rem;
-    margin-bottom: 0.55rem;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
   }
 
   .timeline__step p {
-    font-size: 0.95rem;
+    font-size: 0.93rem;
+    line-height: 1.6;
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 1000px) {
+    .timeline__steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
     .timeline__steps {
       grid-template-columns: 1fr;
     }

@@ -23,7 +23,7 @@ const photos = [
     <div class="gallery__grid">
       {
         photos.map((photo) => (
-          <div class:list={['gallery__item', photo.wide && 'gallery__item--wide']} data-reveal>
+          <figure class:list={['gallery__item', photo.wide && 'gallery__item--wide']} data-reveal>
             <Image
               src={photo.image}
               alt={photo.caption}
@@ -32,7 +32,8 @@ const photos = [
               style={`aspect-ratio: ${photo.ratio}`}
               class="gallery__photo"
             />
-          </div>
+            <figcaption>{photo.caption}</figcaption>
+          </figure>
         ))
       }
     </div>
@@ -51,12 +52,31 @@ const photos = [
     grid-column: span 3;
   }
 
-  .gallery__photo {
+  .gallery__item {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-m);
+  }
+
+  .gallery__item :global(.gallery__photo) {
     width: 100%;
     height: auto;
     object-fit: cover;
-    border-radius: var(--radius-m);
-    border: 1px solid var(--border);
+    transition: transform 0.9s var(--ease);
+  }
+
+  .gallery__item:hover :global(.gallery__photo) {
+    transform: scale(1.03);
+  }
+
+  .gallery__item figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 2.5rem 1.25rem 1.1rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #fff;
+    background: linear-gradient(0deg, rgb(11 15 20 / 0.75) 0%, rgb(11 15 20 / 0) 100%);
   }
 
   @media (max-width: 760px) {

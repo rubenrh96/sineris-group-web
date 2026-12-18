@@ -60,6 +60,9 @@ const documents = [
         {
           documents.map((doc) => (
             <li class="documents__item" data-reveal>
+              <svg class="documents__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Zm0 0v5h5M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
               <h3>{doc.title}</h3>
               <p>{doc.description}</p>
             </li>
@@ -88,7 +91,22 @@ const documents = [
     background: var(--paper);
     border: 1px solid var(--border);
     border-radius: var(--radius-m);
-    padding: 1.75rem;
+    padding: 2rem;
+    transition: box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+  }
+
+  .documents__item:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 18px 40px -24px rgb(20 24 28 / 0.3);
+  }
+
+  .documents__icon {
+    box-sizing: content-box;
+    padding: 12px;
+    margin-bottom: 1.25rem;
+    border-radius: 12px;
+    color: var(--accent);
+    background: var(--accent-soft);
   }
 
   .documents__item h3 {

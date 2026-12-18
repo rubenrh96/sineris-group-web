@@ -16,8 +16,8 @@ const Heading = level;
 const documents = ['Ficha técnica', 'Hoja de seguridad', 'Certificado de análisis'];
 ---
 
-<section class="section section--ink certifications">
-  <div class="wrap certifications__grid">
+<section class="section--ink certifications">
+  <div class="certifications__grid">
     <div class="certifications__copy" data-reveal>
       <Eyebrow>Producción</Eyebrow>
       <Heading>Un socio estratégico para fabricantes de alimentos y bebidas.</Heading>
@@ -28,7 +28,16 @@ const documents = ['Ficha técnica', 'Hoja de seguridad', 'Certificado de análi
       </p>
 
       <ul class="certifications__docs">
-        {documents.map((doc) => <li>{doc}</li>)}
+        {
+          documents.map((doc) => (
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Zm0 0v5h5M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              {doc}
+            </li>
+          ))
+        }
       </ul>
 
       <Button href={ctaHref} variant="onInk" arrow>{ctaLabel}</Button>
@@ -37,63 +46,95 @@ const documents = ['Ficha técnica', 'Hoja de seguridad', 'Certificado de análi
     <Image
       src={fabricaImg}
       alt="Interior de planta de producción con tanques de acero inoxidable."
-      width={640}
-      height={480}
+      width={1000}
+      height={900}
+      widths={[640, 1000]}
+      sizes="(max-width: 900px) 100vw, 50vw"
       class="certifications__image"
     />
   </div>
 </section>
 
 <style>
+  .certifications {
+    overflow: hidden;
+  }
+
   .certifications__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
-    gap: clamp(2.5rem, 6vw, 5rem);
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: clamp(34rem, 52vw, 44rem);
   }
 
   .certifications__copy {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: 1.3rem;
-    max-width: 32rem;
+    max-width: calc(var(--content-max) / 2);
+    margin-left: auto;
+    padding-block: var(--section-y);
+    padding-inline: var(--gutter) clamp(2rem, 5vw, 5rem);
+  }
+
+  .certifications__copy :is(h1, h2) {
+    font-size: clamp(2rem, 2.4vw + 1rem, 3.1rem);
+  }
+
+  .certifications__copy > :global(.btn) {
+    align-self: flex-start;
   }
 
   .certifications__copy p {
     font-size: 1.0625rem;
+    max-width: 32rem;
   }
 
-  .certifications__image {
+  .certifications :global(.certifications__image) {
     width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
+    height: 100%;
     object-fit: cover;
-    border-radius: var(--radius-m);
-    border: 1px solid var(--border-inverse);
   }
 
   .certifications__docs {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-block: 0.3rem 0.6rem;
+    flex-direction: column;
+    margin-block: 0.3rem 0.8rem;
+    border-top: 1px solid var(--border-inverse);
+    max-width: 26rem;
   }
 
   .certifications__docs li {
-    font-size: 0.85rem;
-    border: 1px solid var(--border-inverse);
-    border-radius: 999px;
-    padding: 0.4em 0.9em;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--border-inverse);
+    font-size: 0.95rem;
     color: var(--ink-inverse);
+  }
+
+  .certifications__docs svg {
+    flex-shrink: 0;
+    color: #a9c0f5;
   }
 
   @media (max-width: 900px) {
     .certifications__grid {
       grid-template-columns: 1fr;
+      min-height: 0;
     }
 
-    .certifications__image {
+    .certifications :global(.certifications__image) {
       order: -1;
+      height: auto;
+      aspect-ratio: 16 / 10;
+    }
+
+    .certifications__copy {
+      max-width: none;
+      margin-left: 0;
+      padding-inline: var(--gutter);
     }
   }
 </style>

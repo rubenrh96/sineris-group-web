@@ -1,13 +1,32 @@
 ---
-// A single, deliberate brand pause — the real logo artwork, shown once,
-// on the dark tone it was designed for. Not reused as a small UI mark
-// (navbar/favicon keep the flat "S" — the chrome render doesn't read at
-// small sizes and the site's own dark ink already matches its backdrop).
+// A single, deliberate brand pause — the real logo artwork, shown once, over
+// a full-width photograph of the raw material (or the plant), darkened to the
+// tone the logo was designed for. Not reused as a small UI mark (navbar and
+// favicon keep the flat "S").
+import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/sineris-logo-mark.png';
+import campoCultivoImg from '../assets/products/campo-cultivo.png';
+
+interface Props {
+  image?: ImageMetadata;
+  position?: string;
+}
+
+const { image = campoCultivoImg, position = 'center 65%' } = Astro.props;
 ---
 
-<section class="section--tight section--ink brand-moment">
+<section class="brand-moment">
+  <Image
+    src={image}
+    alt=""
+    width={1448}
+    height={640}
+    widths={[768, 1448]}
+    sizes="100vw"
+    class="brand-moment__bg"
+    style={`object-position: ${position}`}
+  />
   <div class="wrap brand-moment__inner" data-reveal>
     <Image src={logo} alt="Sineris Group SLU" width={340} height={340} class="brand-moment__logo" />
   </div>
@@ -15,7 +34,28 @@ import logo from '../assets/brand/sineris-logo-mark.png';
 
 <style>
   .brand-moment {
-    padding-block: clamp(3rem, 7vw, 5rem);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--ink);
+    padding-block: clamp(5rem, 11vw, 8.5rem);
+  }
+
+  .brand-moment :global(.brand-moment__bg) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .brand-moment::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse at center, rgb(11 15 20 / 0.62) 0%, rgb(11 15 20 / 0.5) 45%, rgb(11 15 20 / 0.78) 100%);
   }
 
   .brand-moment__inner {
@@ -23,7 +63,7 @@ import logo from '../assets/brand/sineris-logo-mark.png';
     justify-content: center;
   }
 
-  .brand-moment__logo {
+  .brand-moment :global(.brand-moment__logo) {
     width: clamp(9rem, 18vw, 13rem);
     height: auto;
   }
